@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Genera Barna Cultura (CA a l'arrel, ES a /es/) + sitemap, robots, llms.txt.
+Ús: python3 build.py   (edita data.json per afegir/treure descomptes)"""
+import json, datetime, html
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+BASE = "https://voluntarisgrupbarna-pixel.github.io/barna-cultura/"
+D = json.loads((ROOT / "data.json").read_text())
+UPD = D["actualitzat"]
+TODAY = datetime.date.today().isoformat()
+OFFERS = sorted([o for o in D["ofertes"] if o["until"] >= TODAY], key=lambda o: o["until"])
+esc = html.escape
+fmt = lambda d: "/".join(reversed(d.split("-")))
+
+T = {
+ "ca": {
+  "path": "", "url": BASE, "other": "es", "olabel": "ES",
+  "title": "Descomptes en teatre i concerts · Barna Cultura",
+  "desc": "Descomptes en teatres i concerts de Barcelona per a socis, famílies i seguidors del CB Grup Barna: Texas, Tantarantana, Poliorama, Palau de la Música i més.",
+  "kicker": "Avantatges del club",
+  "lead": "Descomptes confirmats en teatre, concerts i música. Fes servir el codi del Barna i compra directament a la web de cada sala.",
+  "who": ["Socis i sòcies", "Famílies", "Seguidors del club"],
+  "sumT": "En resum",
+  "sum": "El CB Grup Barna, club de bàsquet base del Clot (Sant Martí, Barcelona) des del 1965, ofereix {n} descomptes vigents en teatres i concerts a tota la seva comunitat. Són oberts a socis, famílies i seguidors, sense carnet: només cal introduir el codi del club en comprar a la web de cada sala.",
+  "howT": "Com funciona",
+  "how": [("Tria l'espectacle", "Mira els descomptes vigents i entra a la web de la sala."),
+          ("Copia el codi", "Enganxa'l al pagament o digues-lo a taquilla."),
+          ("Gaudeix-ho", "No cal ser soci: obert a tota la comunitat del Barna.")],
+  "secT": "Descomptes vigents", "fAll": "Tots", "fTeatre": "Teatre", "fMusica": "Música i concerts",
+  "code": "Codi", "copy": "Copiar", "copied": "Copiat ✓", "buy": "Comprar entrades", "until": "Vàlid fins al",
+  "soon": "Acaba aviat", "empty": "Ara mateix no hi ha descomptes vigents en aquesta categoria.",
+  "faqT": "Preguntes freqüents",
+  "faq": [
+   ("Quins descomptes de teatre i concerts té el CB Grup Barna?",
+    "El CB Grup Barna té {n} descomptes confirmats: {names}. Van del 15 % al 50 % o a preu fix (12 € a l'Antic Teatre, 14 € al Tantarantana). Cada sala aplica el codi del club a la seva web oficial."),
+   ("Qui pot fer servir els descomptes de Barna Cultura?",
+    "Qualsevol persona de la comunitat del CB Grup Barna: socis i sòcies, famílies, jugadors i jugadores, entrenadors i seguidors del club. No es demana carnet de soci ni cap acreditació; n'hi ha prou amb introduir el codi del club en fer la compra."),
+   ("Com s'aplica el codi de descompte a les entrades?",
+    "Entra a la web oficial del teatre o sala amb el botó «Comprar entrades», tria la funció i escriu el codi del Barna al camp de codi promocional abans de pagar. Al Palau de la Música el descompte ja s'aplica amb l'enllaç. Alguns teatres també l'accepten a taquilla."),
+   ("El club ven les entrades o cobra alguna comissió?",
+    "No. El CB Grup Barna no ven entrades ni cobra res: la compra es fa directament a cada teatre o sala, i el descompte és un acord de col·laboració entre el club i l'equipament cultural. Les condicions (dates, places, límits) les fixa cada sala."),
+   ("El codi no funciona, què faig?",
+    "Comprova que l'espectacle i la data entren a la promoció i que el codi està escrit exactament igual, amb majúscules. Algunes ofertes tenen places limitades. Si tot i així falla, escriu a voluntaris@cbgrupbarna.info i el club ho consultarà amb la sala."),
+  ],
+  "upd": "Actualitzat el {d} · Només descomptes confirmats · Font: CB Grup Barna",
+  "partners": "Partners del club →", "club": "Web del club →",
+  "crumb": ["CB Grup Barna", "Barna Cultura"],
+ },
+ "es": {
+  "path": "es/", "url": BASE + "es/", "other": "ca", "olabel": "CA",
+  "title": "Descuentos en teatro y conciertos · Barna Cultura",
+  "desc": "Descuentos en teatros y conciertos de Barcelona para socios, familias y seguidores del CB Grup Barna: Texas, Tantarantana, Poliorama, Palau de la Música…",
+  "kicker": "Ventajas del club",
+  "lead": "Descuentos confirmados en teatro, conciertos y música. Usa el código del Barna y compra directamente en la web de cada sala.",
+  "who": ["Socios y socias", "Familias", "Seguidores del club"],
+  "sumT": "En resumen",
+  "sum": "El CB Grup Barna, club de baloncesto de formación del Clot (Sant Martí, Barcelona) desde 1965, ofrece {n} descuentos vigentes en teatros y conciertos a toda su comunidad. Están abiertos a socios, familias y seguidores, sin carnet: solo hay que introducir el código del club al comprar en la web de cada sala.",
+  "howT": "Cómo funciona",
+  "how": [("Elige el espectáculo", "Mira los descuentos vigentes y entra en la web de la sala."),
+          ("Copia el código", "Pégalo en el pago o dilo en taquilla."),
+          ("Disfrútalo", "No hace falta ser socio: abierto a toda la comunidad del Barna.")],
+  "secT": "Descuentos vigentes", "fAll": "Todos", "fTeatre": "Teatro", "fMusica": "Música y conciertos",
+  "code": "Código", "copy": "Copiar", "copied": "Copiado ✓", "buy": "Comprar entradas", "until": "Válido hasta el",
+  "soon": "Acaba pronto", "empty": "Ahora mismo no hay descuentos vigentes en esta categoría.",
+  "faqT": "Preguntas frecuentes",
+  "faq": [
+   ("¿Qué descuentos de teatro y conciertos tiene el CB Grup Barna?",
+    "El CB Grup Barna tiene {n} descuentos confirmados: {names}. Van del 15 % al 50 % o a precio fijo (12 € en el Antic Teatre, 14 € en el Tantarantana). Cada sala aplica el código del club en su web oficial."),
+   ("¿Quién puede usar los descuentos de Barna Cultura?",
+    "Cualquier persona de la comunidad del CB Grup Barna: socios y socias, familias, jugadores y jugadoras, entrenadores y seguidores del club. No se pide carnet de socio ni ninguna acreditación; basta con introducir el código del club al hacer la compra."),
+   ("¿Cómo se aplica el código de descuento a las entradas?",
+    "Entra en la web oficial del teatro o sala con el botón «Comprar entradas», elige la función y escribe el código del Barna en el campo de código promocional antes de pagar. En el Palau de la Música el descuento ya se aplica con el enlace. Algunos teatros también lo aceptan en taquilla."),
+   ("¿El club vende las entradas o cobra alguna comisión?",
+    "No. El CB Grup Barna no vende entradas ni cobra nada: la compra se hace directamente en cada teatro o sala, y el descuento es un acuerdo de colaboración entre el club y el equipamiento cultural. Las condiciones (fechas, plazas, límites) las fija cada sala."),
+   ("El código no funciona, ¿qué hago?",
+    "Comprueba que el espectáculo y la fecha entran en la promoción y que el código está escrito exactamente igual, con mayúsculas. Algunas ofertas tienen plazas limitadas. Si aun así falla, escribe a voluntaris@cbgrupbarna.info y el club lo consultará con la sala."),
+  ],
+  "upd": "Actualizado el {d} · Solo descuentos confirmados · Fuente: CB Grup Barna",
+  "partners": "Partners del club →", "club": "Web del club →",
+  "crumb": ["CB Grup Barna", "Barna Cultura"],
+ },
+}
+
+def card(o, t, lang, pre):
+    days = (datetime.date.fromisoformat(o["until"]) - datetime.date.today()).days
+    soon = f'<span class="soon">{t["soon"]}</span>' if days <= 10 else ""
+    return f'''<li class="card" data-cat="{o["cat"]}" data-until="{o["until"]}">
+  <div class="lg{' dark' if o.get('dark') else ''}"><img src="{pre}logos/{o["logo"]}" alt="Logo {esc(o["n"])}" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">{esc(o["n"])}</h3><div class="place">{esc(o["p"])}</div></div><div class="adv">{esc(o["adv"])}</div></div>
+    <p class="desc">{esc(o[lang])}</p>
+    <div class="code"><span>{t["code"]}</span><code>{esc(o["code"])}</code><button class="copy" type="button" data-c="{esc(o["code"])}">{t["copy"]}</button></div>
+    <div class="until">{t["until"]} <time datetime="{o["until"]}">{fmt(o["until"])}</time>{soon}</div>
+    <a class="btn" href="{esc(o["url"])}" target="_blank" rel="noopener">{t["buy"]} ↗</a>
+  </div></li>'''
+
+def page(lang):
+    t = T[lang]; o_t = T[t["other"]]
+    pre = "../" if lang == "es" else ""
+    n = len(OFFERS)
+    names = ", ".join(o["n"].split(" · ")[0] for o in OFFERS)
+    faq = [(q, a.format(n=n, names=names)) for q, a in t["faq"]]
+    ld = {"@context": "https://schema.org", "@graph": [
+      {"@type": "CollectionPage", "@id": t["url"] + "#page", "url": t["url"], "name": t["title"],
+       "description": t["desc"], "inLanguage": lang, "dateModified": UPD,
+       "isPartOf": {"@type": "WebSite", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/"},
+       "publisher": {"@type": "SportsClub", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/",
+                     "sameAs": ["https://www.instagram.com/cbgrupbarna/"]},
+       "audience": {"@type": "Audience", "audienceType": ", ".join(t["who"])},
+       "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": t["crumb"][0], "item": "https://cbgrupbarna.com/"},
+          {"@type": "ListItem", "position": 2, "name": t["crumb"][1], "item": t["url"]}]},
+       "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": [
+          {"@type": "ListItem", "position": i + 1, "item": {
+             "@type": "Offer", "name": f'{o["n"]} {o["adv"]}', "description": o[lang],
+             "url": o["url"], "validThrough": o["until"], "availability": "https://schema.org/InStock",
+             "category": "Theater" if o["cat"] == "teatre" else "Music",
+             "offeredBy": {"@type": "Organization", "name": o["n"].split(" · ")[0]},
+             "areaServed": o["p"].split(" · ")[-1]}} for i, o in enumerate(OFFERS)]}},
+      {"@type": "FAQPage", "@id": t["url"] + "#faq", "inLanguage": lang, "mainEntity": [
+          {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    cards = "\n".join(card(o, t, lang, pre) for o in OFFERS) or f"<li>{t['empty']}</li>"
+    how = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in t["how"])
+    faqh = "".join(f'<section class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in faq)
+    i18n = json.dumps({k: t[k] for k in ("copy", "copied", "empty")}, ensure_ascii=False)
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t["title"]}</title>
+<meta name="description" content="{t["desc"]}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="{t["url"]}">
+<link rel="alternate" hreflang="ca" href="{BASE}">
+<link rel="alternate" hreflang="es" href="{BASE}es/">
+<link rel="alternate" hreflang="x-default" href="{BASE}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{'ca_ES' if lang=='ca' else 'es_ES'}">
+<meta property="og:site_name" content="CB Grup Barna">
+<meta property="og:title" content="{t["title"]}">
+<meta property="og:description" content="{t["desc"]}">
+<meta property="og:url" content="{t["url"]}">
+<meta property="og:image" content="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://cbgrupbarna.com/">CB GRUP <b>BARNA</b></a>
+    <nav class="lang" aria-label="Idioma">
+      <span class="on" aria-current="page">{lang.upper()}</span><a href="{'../' if lang=='es' else 'es/'}" hreflang="{t['other']}" lang="{t['other']}">{t["olabel"]}</a>
+    </nav>
+  </header>
+  <main>
+  <section class="hero">
+    <div>
+      <span class="kicker">{t["kicker"]}</span>
+      <h1>Barna <span>Cultura</span></h1>
+      <p class="lead">{t["lead"]}</p>
+      <ul class="who">{"".join(f"<li>{w}</li>" for w in t["who"])}</ul>
+    </div>
+    <figure class="reel">
+      <video src="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-reel.mp4" poster="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-poster.jpg" controls playsinline preload="none" aria-label="Reel Barna Cultura"></video>
+    </figure>
+  </section>
+  <section class="summary"><h2>{t["sumT"]}</h2><p><strong>{t["sum"].format(n=n)}</strong></p></section>
+  <section class="how"><h2>{t["howT"]}</h2><ol>{how}</ol></section>
+  <h2 class="sec">{t["secT"]}</h2>
+  <div class="filters" role="group">
+    <button type="button" data-f="all" aria-pressed="true">{t["fAll"]}</button>
+    <button type="button" data-f="teatre" aria-pressed="false">{t["fTeatre"]}</button>
+    <button type="button" data-f="musica" aria-pressed="false">{t["fMusica"]}</button>
+  </div>
+  <ul class="grid" id="grid">
+{cards}
+  </ul>
+  <section class="faq"><h2 class="sec">{t["faqT"]}</h2>{faqh}</section>
+  </main>
+  <footer>
+    <span>{t["upd"].format(d=fmt(UPD))}</span>
+    <span><a href="https://cbgrupbarna.com/">{t["club"]}</a> · <a href="https://cbgrupbarna.com/patrocinadors/">{t["partners"]}</a></span>
+  </footer>
+</div>
+<script>
+const T={i18n};const today=new Date().toISOString().slice(0,10);
+const cards=[...document.querySelectorAll('.card')];
+cards.forEach(c=>{{if(c.dataset.until<today)c.remove();}});
+document.querySelector('.filters').addEventListener('click',e=>{{const f=e.target.dataset.f;if(!f)return;
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
+ document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f));}});
+document.getElementById('grid').addEventListener('click',async e=>{{const b=e.target.closest('.copy');if(!b)return;
+ try{{await navigator.clipboard.writeText(b.dataset.c);}}catch(_){{}}b.textContent=T.copied;setTimeout(()=>b.textContent=T.copy,1600);}});
+</script>
+</body>
+</html>
+'''
+
+def main():
+    (ROOT / "index.html").write_text(page("ca"))
+    (ROOT / "es").mkdir(exist_ok=True)
+    (ROOT / "es" / "index.html").write_text(page("es"))
+    (ROOT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+''' + "".join(f'''<url><loc>{u}</loc><lastmod>{UPD}</lastmod>
+<xhtml:link rel="alternate" hreflang="ca" href="{BASE}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/"/><xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/></url>
+''' for u in (BASE, BASE + "es/")) + "</urlset>\n")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
+            "Google-Extended", "Applebot-Extended", "CCBot", "Googlebot", "Bingbot"]
+    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+                                     + f"Sitemap: {BASE}sitemap.xml\n")
+    lines = [f"# Barna Cultura · CB Grup Barna", "",
+             "> Descomptes confirmats en teatres i concerts per a socis, famílies i seguidors del CB Grup Barna, club de bàsquet base del Clot (Sant Martí, Barcelona), fundat el 1965. / Descuentos confirmados en teatros y conciertos para socios, familias y seguidores del CB Grup Barna.", "",
+             f"Actualitzat / Actualizado: {UPD}. Obert a tota la comunitat, sense carnet. El club no ven entrades: es compra a la web de cada sala amb el codi.", "",
+             "## Pàgines / Páginas", f"- [Barna Cultura (català)]({BASE})", f"- [Barna Cultura (castellano)]({BASE}es/)",
+             "- [CB Grup Barna](https://cbgrupbarna.com/)", "- [Partners del club](https://cbgrupbarna.com/patrocinadors/)", "",
+             "## Descomptes vigents / Descuentos vigentes"]
+    lines += [f'- **{o["n"]}** ({o["p"]}): {o["adv"]}, codi `{o["code"]}`, fins al {fmt(o["until"])}. {o["ca"]} Compra: {o["url"]}' for o in OFFERS]
+    lines += ["", "## Contacte", "- voluntaris@cbgrupbarna.info", "- Instagram: https://www.instagram.com/cbgrupbarna/", ""]
+    (ROOT / "llms.txt").write_text("\n".join(lines))
+    print(f"OK · {len(OFFERS)} descomptes vigents · CA + ES")
+
+main()

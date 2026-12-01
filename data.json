@@ -1,0 +1,123 @@
+{
+ "actualitzat": "2026-11-26",
+ "nota": "Només descomptes CONFIRMATS. Sense sortejos. Per afegir-ne: edita aquest fitxer i executa python3 build.py",
+ "ofertes": [
+  {
+   "n": "Teatre Texas",
+   "p": "Barcelona",
+   "cat": "teatre",
+   "logo": "teatre-texas.svg",
+   "code": "CBGRUPBARNA25",
+   "adv": "-25%",
+   "until": "2027-07-17",
+   "url": "https://espaitexas.cat/teatre/",
+   "ca": "25 % en tots els espectacles de teatre. Grups que hi van el mateix dia: 30 %, a taquilla.",
+   "es": "25 % en todos los espectáculos de teatro. Grupos el mismo día: 30 %, en taquilla.",
+   "dark": false
+  },
+  {
+   "n": "Tantarantana",
+   "p": "Barcelona",
+   "cat": "teatre",
+   "logo": "tantarantana.png",
+   "dark": true,
+   "code": "CBARNA",
+   "adv": "14 €",
+   "until": "2027-06-29",
+   "url": "https://tantarantana.com/programacio/",
+   "ca": "Entrada a 14 €, despeses incloses, tota la temporada 2026-27. El Festival RBLS i funcions amb tarifa especial poden tenir un altre preu.",
+   "es": "Entrada a 14 €, gastos incluidos, toda la temporada 2026-27. El Festival RBLS y funciones con tarifa especial pueden variar."
+  },
+  {
+   "n": "Antic Teatre",
+   "p": "Barcelona",
+   "cat": "teatre",
+   "logo": "antic-teatre.png",
+   "code": "TERRITORI12",
+   "adv": "12 €",
+   "until": "2027-07-31",
+   "url": "https://www.anticteatre.com/",
+   "ca": "Entrada a 12 € a tota la programació, comprant a la web del teatre.",
+   "es": "Entrada a 12 € en toda la programación, comprando en la web del teatro.",
+   "dark": false
+  },
+  {
+   "n": "Teatre Poliorama",
+   "p": "Barcelona",
+   "cat": "teatre",
+   "logo": "poliorama.png",
+   "code": "CBGRUPBARNA",
+   "adv": "-20%",
+   "until": "2027-05-16",
+   "url": "https://teatrepoliorama.koobin.com/",
+   "ca": "10 %, 15 % o 20 % segons l'obra. Fins a 9 entrades per compra en línia. Grups de 10 o més: Top Grups.",
+   "es": "10 %, 15 % o 20 % según la obra. Hasta 9 entradas por compra online. Grupos de 10 o más: Top Grups.",
+   "dark": false
+  },
+  {
+   "n": "Teatre Borràs · Balañá en Viu",
+   "p": "Barcelona",
+   "cat": "teatre",
+   "logo": "balana.svg",
+   "code": "ENTITA25CE",
+   "adv": "-25%",
+   "until": "2026-12-06",
+   "url": "https://www.balanaenviu.com/espectaculo/lescosesexcepcionals",
+   "ca": "25 % a «Les coses excepcionals».",
+   "es": "25 % en «Les coses excepcionals».",
+   "dark": false
+  },
+  {
+   "n": "Palau de la Música Catalana",
+   "p": "Barcelona",
+   "cat": "musica",
+   "logo": "palau-musica-catalana.svg",
+   "code": "CBGBarna",
+   "adv": "-20%",
+   "until": "2027-01-10",
+   "url": "https://entrades.palaumusica.cat/list/partnerAdvantage?code=CBGBarna",
+   "ca": "20 % al cicle Nadal al Palau (6 des. – 10 gen.): El Trencanous, Concert d'Any Nou, Les quatre estacions, El Messies i més. El descompte ja s'aplica amb l'enllaç.",
+   "es": "20 % en el ciclo Nadal al Palau (6 dic. – 10 ene.): El Cascanueces, Concierto de Año Nuevo, Las cuatro estaciones, El Mesías y más. El descuento ya se aplica con el enlace.",
+   "dark": false
+  },
+  {
+   "n": "La Bona Party · Banda Neon",
+   "p": "Razzmatazz 1 · Barcelona",
+   "cat": "musica",
+   "logo": "la-bona-party.svg",
+   "code": "BANDANEON2027",
+   "adv": "-50%",
+   "until": "2026-12-05",
+   "url": "https://www.niutik.com/events/vyqvg-banda-neon-sala-razzmatazz-1-dec-5-2026-sala-razzmatazz-1-barcelona-tickets",
+   "ca": "50 % al concert de Banda Neon, 5 de desembre de 2026 a les 21:00. Places limitades.",
+   "es": "50 % en el concierto de Banda Neon, 5 de diciembre de 2026 a las 21:00. Plazas limitadas.",
+   "dark": false
+  },
+  {
+   "n": "Montebello · Al·lèrgiques al Pol·len",
+   "p": "Razzmatazz 1 · Barcelona",
+   "cat": "musica",
+   "logo": "montebello.png",
+   "dark": true,
+   "code": "BARNA15",
+   "adv": "-15%",
+   "until": "2027-02-13",
+   "url": "https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca",
+   "ca": "15 % al concert d'Al·lèrgiques al Pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte.",
+   "es": "15 % en el concierto de Al·lèrgiques al Pol·len, 13 de febrero de 2027 (puertas 20:00). 50 entradas con descuento."
+  },
+  {
+   "n": "Teatro Infanta Isabel",
+   "p": "Madrid",
+   "cat": "teatre",
+   "logo": "infanta-isabel.svg",
+   "code": "CBGRUPBARNA",
+   "adv": "-15%",
+   "until": "2027-07-31",
+   "url": "https://www.teatroinfantaisabel.es/espectaculos/",
+   "ca": "15 % a tota la programació, fins a 20 localitats per sessió. Només a la web del teatre.",
+   "es": "15 % en toda la programación, hasta 20 localidades por sesión. Solo en la web del teatro.",
+   "dark": false
+  }
+ ]
+}
