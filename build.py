@@ -5,7 +5,7 @@ import json, datetime, html
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-BASE = "https://voluntarisgrupbarna-pixel.github.io/barna-cultura/"
+BASE = "https://cultura.cbgrupbarna.info/"
 D = json.loads((ROOT / "data.json").read_text())
 UPD = D["actualitzat"]
 TODAY = datetime.date.today().isoformat()
