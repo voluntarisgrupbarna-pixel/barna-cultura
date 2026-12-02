@@ -69,13 +69,13 @@ var norm=function(x){return x.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').
 function setLang(l){R.querySelectorAll('[data-lang]').forEach(function(d){d.hidden=d.dataset.lang!==l;});
  R.querySelectorAll('.langbar button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l);});try{localStorage.setItem('bc-lang',l);}catch(e){}}
 R.querySelector('.langbar').addEventListener('click',function(e){var l=e.target.dataset.l;if(l)setLang(l);});
-var saved=null;try{saved=localStorage.getItem('bc-lang');}catch(e){}if(saved==='es'||(!saved&&/^es/.test(navigator.language)))setLang('es');
+var saved=null;try{saved=localStorage.getItem('bc-lang');}catch(e){}if(saved==='es'||(saved===null?/^es/.test(navigator.language):false))setLang('es');
 R.querySelectorAll('[data-lang]').forEach(function(box){var l=box.dataset.lang,F='all',t=T[l];
  var items=[].slice.call(box.querySelectorAll('[data-s]'));items.forEach(function(i){i._s=norm(i.dataset.s+' '+i.textContent);});
  var q=box.querySelector('#q-'+l),info=box.querySelector('#qinfo-'+l);
  function apply(){var w=norm(q.value.trim()).split(/\\s+/).filter(Boolean),n=0;
   items.forEach(function(i){if(!i.isConnected)return;var okF=!i.classList.contains('card')||F==='all'||i.dataset.cat===F;
-   var okQ=w.every(function(x){return i._s.indexOf(x)>-1;});i.hidden=!(okF&&okQ);if(!i.hidden)n++;});
+   var okQ=w.every(function(x){return i._s.indexOf(x)>-1;});i.hidden=!okF||!okQ;if(!i.hidden)n++;});
   box.querySelectorAll('.agenda,.sortejos').forEach(function(s){s.hidden=![].slice.call(s.querySelectorAll('[data-s]')).some(function(i){return !i.hidden;});});
   info.textContent=w.length?(n?t.sRes.replace('{n}',n):t.sNone):'';}
  q.addEventListener('input',apply);
@@ -85,6 +85,7 @@ R.querySelectorAll('[data-lang]').forEach(function(box){var l=box.dataset.lang,F
   if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c);b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy;},1600);});
 });})();""" % json.dumps({"ca": tca, "es": tes}, ensure_ascii=False)
 
+assert "&" not in js, "JS amb & (WordPress el trenca)"
 out = f"""<!-- wp:html -->
 <div id="cbgb-cultura">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
