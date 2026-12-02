@@ -86,3 +86,5 @@ h3.name{font-weight:700;font-size:17px;line-height:1.25;margin:0;font-family:Mon
 .qinfo{margin:8px 2px 0;font-size:14px;color:var(--grey);min-height:1em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .card[hidden],.ag[hidden],.so[hidden],section[hidden],div[hidden]{display:none!important}
+.btn2{display:block;text-align:center;color:var(--black);font-weight:700;font-size:14px;padding:8px;text-decoration:underline}
+.code code.mail{font-size:13px;word-break:normal;overflow-wrap:anywhere}

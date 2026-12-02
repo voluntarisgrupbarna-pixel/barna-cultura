@@ -2,6 +2,7 @@
 """Genera Barna Cultura (CA a l'arrel, ES a /es/) + sitemap, robots, llms.txt.
 Ús: python3 build.py   (edita data.json per afegir/treure descomptes)"""
 import json, datetime, html
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -34,13 +35,14 @@ T = {
   "soon": "Acaba aviat", "empty": "Ara mateix no hi ha descomptes vigents en aquesta categoria.",
   "faqT": "Preguntes freqüents",
  "sPh": "Cerca: obra, sala, mes, música, Madrid, codi…", "sLabel": "Cerca al portal Barna Cultura", "sNone": "No hem trobat res. Prova amb una altra paraula.", "sRes": "{n} resultats",
+ "mailL": "Demana-les a", "ask": "Demanar entrades", "info": "Info del concert",
  "nocode": "Sense codi: s'aplica amb l'enllaç",
   "agT": "Agenda: funcions amb descompte", "agI": "Espectacles concrets amb el descompte del club, per data. Entra a la fitxa per veure totes les sessions.",
   "soT": "Calendari de sortejos", "soI": "Quan publicarem aproximadament cada sorteig d'entrades a l'Instagram del club (@cbgrupbarna). Les dates són orientatives i poden canviar.",
   "soWhen": "Publicació aprox. ", "soShow": "funció el", "soVenue": "Sala per confirmar", "soPrize": "2 entrades dobles",
   "faq": [
    ("Quins descomptes de teatre i concerts té el CB Grup Barna?",
-    "El CB Grup Barna té {n} descomptes confirmats: {names}. Van del 15 % al 50 % o a preu fix (12 € a l'Antic Teatre, 14 € al Tantarantana). Cada sala aplica el codi del club a la seva web oficial."),
+    "El CB Grup Barna té {n} descomptes confirmats: {names}. Van del 10 % al 25 %, a preu fix (12 € a l'Antic Teatre, 14 € al Tantarantana) o són entrades gratuïtes (Banda Neon). Cada sala aplica el codi del club a la seva web oficial."),
    ("Qui pot fer servir els descomptes de Barna Cultura?",
     "Qualsevol persona de la comunitat del CB Grup Barna: socis i sòcies, famílies, jugadors i jugadores, entrenadors i seguidors del club. No es demana carnet de soci ni cap acreditació; n'hi ha prou amb introduir el codi del club en fer la compra."),
    ("Com s'aplica el codi de descompte a les entrades?",
@@ -74,13 +76,14 @@ T = {
   "soon": "Acaba pronto", "empty": "Ahora mismo no hay descuentos vigentes en esta categoría.",
   "faqT": "Preguntas frecuentes",
  "sPh": "Busca: obra, sala, mes, música, Madrid, código…", "sLabel": "Buscar en el portal Barna Cultura", "sNone": "No hemos encontrado nada. Prueba con otra palabra.", "sRes": "{n} resultados",
+ "mailL": "Pídelas a", "ask": "Pedir entradas", "info": "Info del concierto",
  "nocode": "Sin código: se aplica con el enlace",
   "agT": "Agenda: funciones con descuento", "agI": "Espectáculos concretos con el descuento del club, por fecha. Entra en la ficha para ver todas las sesiones.",
   "soT": "Calendario de sorteos", "soI": "Cuándo publicaremos aproximadamente cada sorteo de entradas en el Instagram del club (@cbgrupbarna). Las fechas son orientativas y pueden cambiar.",
   "soWhen": "Publicación aprox. ", "soShow": "función el", "soVenue": "Sala por confirmar", "soPrize": "2 entradas dobles",
   "faq": [
    ("¿Qué descuentos de teatro y conciertos tiene el CB Grup Barna?",
-    "El CB Grup Barna tiene {n} descuentos confirmados: {names}. Van del 15 % al 50 % o a precio fijo (12 € en el Antic Teatre, 14 € en el Tantarantana). Cada sala aplica el código del club en su web oficial."),
+    "El CB Grup Barna tiene {n} descuentos confirmados: {names}. Van del 10 % al 25 %, a precio fijo (12 € en el Antic Teatre, 14 € en el Tantarantana) o son entradas gratuitas (Banda Neon). Cada sala aplica el código del club en su web oficial."),
    ("¿Quién puede usar los descuentos de Barna Cultura?",
     "Cualquier persona de la comunidad del CB Grup Barna: socios y socias, familias, jugadores y jugadoras, entrenadores y seguidores del club. No se pide carnet de socio ni ninguna acreditación; basta con introducir el código del club al hacer la compra."),
    ("¿Cómo se aplica el código de descuento a las entradas?",
@@ -109,6 +112,9 @@ def stext(*parts):
         else:
             out.append(x)
     return esc(" ".join(out).lower(), quote=True)
+
+def mailbox(o, t):
+    return f'<div class="code"><span>{t["mailL"]}</span><code class="mail">{esc(o["mail"])}</code><button class="copy" type="button" data-c="{esc(o["mail"])}">{t["copy"]}</button></div>'
 
 def codebox(code, t):
     if not code:
@@ -152,9 +158,9 @@ def card(o, t, lang, pre):
   <div class="body">
     <div class="row"><div><h3 class="name">{esc(o["n"])}</h3><div class="place">{esc(o["p"])}</div></div><div class="adv">{esc(o["adv"])}</div></div>
     <p class="desc">{esc(o[lang])}</p>
-    {codebox(o["code"], t)}
+    {mailbox(o, t) if o.get("mail") else codebox(o["code"], t)}
     <div class="until">{t["until"]} <time datetime="{o["until"]}">{fmt(o["until"])}</time>{soon}</div>
-    <a class="btn" href="{esc(o["url"])}" target="_blank" rel="noopener">{t["buy"]} ↗</a>
+    {f'<a class="btn" href="mailto:{o["mail"]}?subject={quote(o.get("mailsubj",""))}">{t["ask"]} ✉</a><a class="btn2" href="{esc(o["url"])}" target="_blank" rel="noopener">{t["info"]} ↗</a>' if o.get("mail") else f'<a class="btn" href="{esc(o["url"])}" target="_blank" rel="noopener">{t["buy"]} ↗</a>'}
   </div></li>'''
 
 def page(lang):
