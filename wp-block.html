@@ -1,0 +1,447 @@
+<!-- wp:html -->
+<div id="cbgb-cultura">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+#cbgb-cultura{--red:#E31E24!important;--black:#0A0A0C!important;--grey:#6B6F76!important;--bg:#F6F4EF!important;--card:#fff!important;--line:#E3DED3!important}
+#cbgb-cultura,#cbgb-cultura *{box-sizing:border-box!important}
+#cbgb-cultura{margin:0!important;background:var(--bg)!important;color:var(--black)!important;font:16px/1.55 Montserrat,system-ui,sans-serif!important}
+#cbgb-cultura a{color:inherit!important}
+#cbgb-cultura .wrap{max-width:1120px!important;margin:0 auto!important;padding:0 16px!important}
+#cbgb-cultura header.top{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:16px 0!important}
+#cbgb-cultura .brand{font:28px/1 'Bebas Neue',sans-serif!important;letter-spacing:.02em!important;text-decoration:none!important}
+#cbgb-cultura .brand b{color:var(--red)!important;font-weight:400!important}
+#cbgb-cultura .lang{display:flex!important;border:1.5px solid var(--black)!important;border-radius:99px!important;overflow:hidden!important}
+#cbgb-cultura .lang a,#cbgb-cultura .lang span{padding:6px 14px!important;font-weight:700!important;font-size:13px!important;text-decoration:none!important}
+#cbgb-cultura .lang .on{background:var(--black)!important;color:#fff!important}
+#cbgb-cultura .hero{display:grid!important;grid-template-columns:1.3fr 1fr!important;gap:40px!important;align-items:center!important;padding:24px 0 48px!important}
+#cbgb-cultura .kicker{display:inline-block!important;background:var(--red)!important;color:#fff!important;font-weight:700!important;font-size:12px!important;letter-spacing:.12em!important;text-transform:uppercase!important;padding:6px 10px!important;border-radius:4px!important}
+#cbgb-cultura h1{font:clamp(64px,11vw,132px)/.88 'Bebas Neue',sans-serif!important;margin:16px 0 12px!important;letter-spacing:.01em!important}
+#cbgb-cultura h1 span{color:var(--red)!important}
+#cbgb-cultura .lead{font-size:18px!important;max-width:34em!important;margin:0 0 20px!important}
+#cbgb-cultura .who{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding:0!important;list-style:none!important}
+#cbgb-cultura .who li{border:1.5px solid var(--black)!important;border-radius:99px!important;padding:6px 14px!important;font-weight:700!important;font-size:14px!important}
+#cbgb-cultura .reel{margin:0!important;justify-self:center!important;width:100%!important;max-width:300px!important}
+#cbgb-cultura .reel video{display:block!important;width:100%!important;aspect-ratio:9/16!important;object-fit:cover!important;border-radius:14px!important;background:var(--black)!important}
+#cbgb-cultura .how{background:var(--black)!important;color:#fff!important;border-radius:18px!important;padding:28px!important;margin-bottom:40px!important}
+#cbgb-cultura .how h2{font:40px/1 'Bebas Neue',sans-serif!important;margin:0 0 16px!important}
+#cbgb-cultura .how ol{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;counter-reset:s!important}
+#cbgb-cultura .how li{counter-increment:s!important;padding-left:52px!important;position:relative!important}
+#cbgb-cultura .how li:before{content:counter(s)!important;position:absolute!important;left:0!important;top:-4px!important;font:44px/1 'Bebas Neue'!important;color:var(--red)!important}
+#cbgb-cultura .how strong{display:block!important}
+#cbgb-cultura .filters{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 20px!important}
+#cbgb-cultura .filters button{all:unset!important;cursor:pointer!important;padding:8px 16px!important;border-radius:99px!important;background:#fff!important;border:1.5px solid var(--line)!important;font-weight:700!important;font-size:14px!important}
+#cbgb-cultura .filters button[aria-pressed=true]{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+#cbgb-cultura .filters button:focus-visible,#cbgb-cultura .btn:focus-visible,#cbgb-cultura .copy:focus-visible,#cbgb-cultura .lang a:focus-visible{outline:3px solid var(--red)!important;outline-offset:2px!important}
+#cbgb-cultura h2.sec{font:48px/1 'Bebas Neue',sans-serif!important;margin:0 0 12px!important}
+#cbgb-cultura .grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;list-style:none!important;margin:0 0 48px!important;padding:0!important}
+#cbgb-cultura .card{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#cbgb-cultura .lg{height:120px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important;border-bottom:1px solid var(--line)!important;background:#fff!important}
+#cbgb-cultura .lg.dark{background:var(--black)!important}
+#cbgb-cultura .lg img{max-height:72px!important;max-width:80%!important;object-fit:contain!important}
+#cbgb-cultura .body{padding:18px!important;display:flex!important;flex-direction:column!important;gap:10px!important;flex:1!important}
+#cbgb-cultura .row{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:10px!important}
+#cbgb-cultura .name{font-weight:700!important;font-size:17px!important;line-height:1.25!important;margin:0!important}
+#cbgb-cultura .place{color:var(--grey)!important;font-size:13px!important}
+#cbgb-cultura .adv{font:40px/1 'Bebas Neue'!important;color:var(--red)!important;white-space:nowrap!important}
+#cbgb-cultura .desc{margin:0!important;font-size:14.5px!important}
+#cbgb-cultura .code{display:flex!important;align-items:center!important;gap:8px!important;background:var(--bg)!important;border:1.5px dashed var(--black)!important;border-radius:10px!important;padding:8px 10px!important}
+#cbgb-cultura .code span{font-size:11px!important;color:var(--grey)!important;text-transform:uppercase!important;letter-spacing:.1em!important;font-weight:700!important}
+#cbgb-cultura .code code{font:600 16px/1 ui-monospace,Menlo,monospace!important;flex:1!important;word-break:break-all!important}
+#cbgb-cultura .copy{all:unset!important;cursor:pointer!important;font-size:12px!important;font-weight:700!important;padding:6px 10px!important;border-radius:6px!important;background:var(--black)!important;color:#fff!important}
+#cbgb-cultura .until{font-size:13px!important;color:var(--grey)!important}
+#cbgb-cultura .soon{display:inline-block!important;background:#FFE7E8!important;color:#9E1216!important;font-weight:700!important;font-size:12px!important;padding:3px 8px!important;border-radius:4px!important;margin-left:6px!important}
+#cbgb-cultura .btn{margin-top:auto!important;display:block!important;text-align:center!important;background:var(--red)!important;color:#fff!important;text-decoration:none!important;font-weight:700!important;padding:13px!important;border-radius:10px!important}
+#cbgb-cultura .btn:hover{background:#B9151A!important}
+#cbgb-cultura .faq{margin:0 0 48px!important}
+#cbgb-cultura .faq details{background:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:14px 18px!important;margin-bottom:10px!important}
+#cbgb-cultura .faq summary{font-weight:700!important;cursor:pointer!important}
+#cbgb-cultura footer{border-top:1px solid var(--line)!important;padding:24px 0 40px!important;color:var(--grey)!important;font-size:14px!important;display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:12px!important}
+#cbgb-cultura [hidden]{display:none!important}
+@media(max-width:900px){
+#cbgb-cultura .hero{grid-template-columns:1fr!important}
+#cbgb-cultura .grid{grid-template-columns:1fr 1fr!important}
+#cbgb-cultura .how ol{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+#cbgb-cultura .grid{grid-template-columns:1fr!important}
+#cbgb-cultura .reel{max-width:240px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+#cbgb-cultura .card{transition:transform .2s!important}
+#cbgb-cultura .card:hover{transform:translateY(-3px)!important}
+}
+#cbgb-cultura h3.name{font-weight:700!important;font-size:17px!important;line-height:1.25!important;margin:0!important;font-family:Montserrat,sans-serif!important}
+#cbgb-cultura .summary{background:#fff!important;border-left:6px solid var(--red)!important;border-radius:12px!important;padding:20px 24px!important;margin:0 0 32px!important}
+#cbgb-cultura .summary h2{font:32px/1 'Bebas Neue',sans-serif!important;margin:0 0 8px!important}
+#cbgb-cultura .summary p{margin:0!important;font-size:17px!important}
+#cbgb-cultura .qa{background:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:16px 20px!important;margin-bottom:12px!important}
+#cbgb-cultura .qa h3{margin:0 0 6px!important;font-size:17px!important}
+#cbgb-cultura .qa p{margin:0!important}
+#cbgb-cultura .lgtxt{font:28px/1 'Bebas Neue',sans-serif!important;text-align:center!important}
+#cbgb-cultura .code.nocode em{font-style:normal!important;font-size:14px!important;font-weight:500!important}
+#cbgb-cultura .intro{margin:-4px 0 16px!important;color:var(--grey)!important}
+#cbgb-cultura .agenda,#cbgb-cultura .sortejos{margin:0 0 48px!important}
+#cbgb-cultura .agenda ul,#cbgb-cultura .sortejos ul{list-style:none!important;margin:0!important;padding:0!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;overflow:hidden!important}
+#cbgb-cultura .ag,#cbgb-cultura .so{display:grid!important;grid-template-columns:88px 1fr auto auto auto!important;gap:14px!important;align-items:center!important;padding:14px 18px!important;border-top:1px solid var(--line)!important}
+#cbgb-cultura .ag:first-child,#cbgb-cultura .so:first-child{border-top:0!important}
+#cbgb-cultura .ag time{font:26px/1 'Bebas Neue',sans-serif!important;color:var(--red)!important}
+#cbgb-cultura .agt{display:flex!important;flex-direction:column!important}
+#cbgb-cultura .agt span{font-size:13px!important;color:var(--grey)!important}
+#cbgb-cultura .agd{font:24px/1 'Bebas Neue',sans-serif!important}
+#cbgb-cultura .agc{font:600 13px ui-monospace,Menlo,monospace!important;background:var(--bg)!important;border:1px dashed var(--black)!important;border-radius:6px!important;padding:4px 6px!important}
+#cbgb-cultura .agb{font-weight:700!important;font-size:14px!important;color:var(--red)!important;text-decoration:none!important;white-space:nowrap!important}
+#cbgb-cultura .so{grid-template-columns:170px 1fr auto!important}
+#cbgb-cultura .so .when{font-size:12px!important;color:var(--grey)!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+#cbgb-cultura .so .when b{display:block!important;font:24px/1 'Bebas Neue',sans-serif!important;color:var(--black)!important;text-transform:none!important;letter-spacing:0!important;margin-top:2px!important}
+#cbgb-cultura .prize{background:var(--black)!important;color:#fff!important;font-weight:700!important;font-size:12px!important;padding:5px 10px!important;border-radius:99px!important;white-space:nowrap!important}
+@media(max-width:700px){
+#cbgb-cultura .ag{grid-template-columns:64px 1fr auto!important}
+#cbgb-cultura .ag .agc{grid-column:2!important}
+#cbgb-cultura .ag .agb{grid-column:3!important}
+#cbgb-cultura .so{grid-template-columns:1fr auto!important}
+#cbgb-cultura .so .agt{grid-column:1/-1!important;grid-row:2!important}
+}
+#cbgb-cultura .search{margin:0 0 14px!important}
+#cbgb-cultura .search input{width:100%!important;font:500 17px Montserrat,sans-serif!important;padding:14px 18px 14px 46px!important;border:2px solid var(--black)!important;border-radius:12px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230A0A0C' stroke-width='2.2'%3E%3Ccircle cx='8.5' cy='8.5' r='6.5'/%3E%3Cpath d='m13.5 13.5 5 5'/%3E%3C/svg%3E") no-repeat 16px center!important;color:var(--black)!important}
+#cbgb-cultura .search input:focus{outline:3px solid var(--red)!important;outline-offset:2px!important}
+#cbgb-cultura .qinfo{margin:8px 2px 0!important;font-size:14px!important;color:var(--grey)!important;min-height:1em!important}
+#cbgb-cultura .sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+#cbgb-cultura .card[hidden],#cbgb-cultura .ag[hidden],#cbgb-cultura .so[hidden],#cbgb-cultura section[hidden],#cbgb-cultura div[hidden]{display:none!important}
+#cbgb-cultura .langbar{display:flex!important;justify-content:flex-end!important;gap:0!important;margin:0 0 8px!important}
+#cbgb-cultura .langbar button{all:unset;cursor:pointer;padding:6px 14px!important;font:700 13px Montserrat,sans-serif!important;border:1.5px solid #0A0A0C!important}
+#cbgb-cultura .langbar button[aria-pressed=true]{background:#0A0A0C!important;color:#fff!important}
+#cbgb-cultura{max-width:1120px;margin:0 auto;padding:0 16px 24px}
+</style>
+<div class="langbar" role="group" aria-label="Idioma / Idioma"><button type="button" data-l="ca" aria-pressed="true">CA</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+<div data-lang="ca" lang="ca">
+  <section class="hero">
+    <div>
+      <span class="kicker">Avantatges del club</span>
+      <h1>Barna <span>Cultura</span></h1>
+      <p class="lead">Descomptes confirmats en teatre, concerts i música. Fes servir el codi del Barna i compra directament a la web de cada sala.</p>
+      <ul class="who"><li>Socis i sòcies</li><li>Famílies</li><li>Seguidors del club</li></ul>
+    </div>
+    <figure class="reel">
+      <video src="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-reel.mp4" poster="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-poster.jpg" controls playsinline preload="none" aria-label="Reel Barna Cultura"></video>
+    </figure>
+  </section>
+  <section class="summary"><h2>En resum</h2><p><strong>El CB Grup Barna, club de bàsquet base del Clot (Sant Martí, Barcelona) des del 1965, ofereix 9 descomptes vigents en teatres i concerts a tota la seva comunitat. Són oberts a socis, famílies i seguidors, sense carnet: només cal introduir el codi del club en comprar a la web de cada sala.</strong></p></section>
+  <section class="how"><h2>Com funciona</h2><ol><li><strong>Tria l'espectacle</strong><span>Mira els descomptes vigents i entra a la web de la sala.</span></li><li><strong>Copia el codi</strong><span>Enganxa'l al pagament o digues-lo a taquilla.</span></li><li><strong>Gaudeix-ho</strong><span>No cal ser soci: obert a tota la comunitat del Barna.</span></li></ol></section>
+  <div class="search" role="search">
+    <label for="q-ca" class="sr">Cerca al portal Barna Cultura</label>
+    <input id="q-ca" type="search" placeholder="Cerca: obra, sala, mes, música, Madrid, codi…" autocomplete="off">
+    <p id="qinfo-ca" class="qinfo" aria-live="polite"></p>
+  </div>
+  <h2 class="sec">Descomptes vigents</h2>
+  <div class="filters" role="group">
+    <button type="button" data-f="all" aria-pressed="true">Tots</button>
+    <button type="button" data-f="teatre" aria-pressed="false">Teatre</button>
+    <button type="button" data-f="musica" aria-pressed="false">Música i concerts</button>
+  </div>
+  <ul class="grid" id="grid-ca">
+<li class="card" data-cat="teatre" data-until="2026-12-06" data-s="teatre borràs · balañá en viu barcelona 25 % a «les coses excepcionals». 25 % en «les coses excepcionals». entita25ce -25% 06/12/2026 desembre diciembre teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/balana.svg" alt="Logo Teatre Borràs · Balañá en Viu" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Borràs · Balañá en Viu</h3><div class="place">Barcelona</div></div><div class="adv">-25%</div></div>
+    <p class="desc">25 % a «Les coses excepcionals».</p>
+    <div class="code"><span>Codi</span><code>ENTITA25CE</code><button class="copy" type="button" data-c="ENTITA25CE">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2026-12-06">06/12/2026</time><span class="soon">Acaba aviat</span></div>
+    <a class="btn" href="https://www.balanaenviu.com/espectaculo/lescosesexcepcionals" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="musica" data-until="2027-01-10" data-s="palau de la música catalana barcelona 20 % al cicle nadal al palau (6 des. – 10 gen.): el trencanous, concert d&#x27;any nou, les quatre estacions, el messies i més. el descompte ja s&#x27;aplica amb l&#x27;enllaç. 20 % en el ciclo nadal al palau (6 dic. – 10 ene.): el cascanueces, concierto de año nuevo, las cuatro estaciones, el mesías y más. el descuento ya se aplica con el enlace. cbgbarna -20% 10/01/2027 gener enero música musica concert concierto">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/palau-musica-catalana.svg" alt="Logo Palau de la Música Catalana" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Palau de la Música Catalana</h3><div class="place">Barcelona</div></div><div class="adv">-20%</div></div>
+    <p class="desc">20 % al cicle Nadal al Palau (6 des. – 10 gen.): El Trencanous, Concert d&#x27;Any Nou, Les quatre estacions, El Messies i més. El descompte ja s&#x27;aplica amb l&#x27;enllaç.</p>
+    <div class="code"><span>Codi</span><code>CBGBarna</code><button class="copy" type="button" data-c="CBGBarna">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-01-10">10/01/2027</time></div>
+    <a class="btn" href="https://entrades.palaumusica.cat/list/partnerAdvantage?code=CBGBarna" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="musica" data-until="2027-02-13" data-s="montebello · al·lèrgiques al pol·len razzmatazz 1 · barcelona 15 % al concert d&#x27;al·lèrgiques al pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte. 15 % en el concierto de al·lèrgiques al pol·len, 13 de febrero de 2027 (puertas 20:00). 50 entradas con descuento. barna15 -15% 13/02/2027 febrer febrero música musica concert concierto">
+  <div class="lg dark"><img src="https://cultura.cbgrupbarna.info/logos/montebello.png" alt="Logo Montebello · Al·lèrgiques al Pol·len" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Montebello · Al·lèrgiques al Pol·len</h3><div class="place">Razzmatazz 1 · Barcelona</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % al concert d&#x27;Al·lèrgiques al Pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte.</p>
+    <div class="code"><span>Codi</span><code>BARNA15</code><button class="copy" type="button" data-c="BARNA15">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-02-13">13/02/2027</time></div>
+    <a class="btn" href="https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-05-16" data-s="teatre poliorama barcelona 10 %, 15 % o 20 % segons l&#x27;obra. fins a 9 entrades per compra en línia. grups de 10 o més: top grups. 10 %, 15 % o 20 % según la obra. hasta 9 entradas por compra online. grupos de 10 o más: top grups. cbgrupbarna -20% 16/05/2027 maig mayo teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/poliorama.png" alt="Logo Teatre Poliorama" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Poliorama</h3><div class="place">Barcelona</div></div><div class="adv">-20%</div></div>
+    <p class="desc">10 %, 15 % o 20 % segons l&#x27;obra. Fins a 9 entrades per compra en línia. Grups de 10 o més: Top Grups.</p>
+    <div class="code"><span>Codi</span><code>CBGRUPBARNA</code><button class="copy" type="button" data-c="CBGRUPBARNA">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-05-16">16/05/2027</time></div>
+    <a class="btn" href="https://teatrepoliorama.koobin.com/" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-06-29" data-s="tantarantana barcelona entrada a 14 €, despeses incloses, tota la temporada 2026-27. el festival rbls i funcions amb tarifa especial poden tenir un altre preu. entrada a 14 €, gastos incluidos, toda la temporada 2026-27. el festival rbls y funciones con tarifa especial pueden variar. cbarna 14 € 29/06/2027 juny junio teatre teatro">
+  <div class="lg dark"><img src="https://cultura.cbgrupbarna.info/logos/tantarantana.png" alt="Logo Tantarantana" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Tantarantana</h3><div class="place">Barcelona</div></div><div class="adv">14 €</div></div>
+    <p class="desc">Entrada a 14 €, despeses incloses, tota la temporada 2026-27. El Festival RBLS i funcions amb tarifa especial poden tenir un altre preu.</p>
+    <div class="code"><span>Codi</span><code>CBARNA</code><button class="copy" type="button" data-c="CBARNA">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-06-29">29/06/2027</time></div>
+    <a class="btn" href="https://tantarantana.com/programacio/" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-06-30" data-s="drácula, una comedia terrorífica rooftop lírico · madrid 15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. el descompte s&#x27;aplica amb l&#x27;enllaç de la productora. 15 % para familias en las funciones de sábado por la tarde y domingo, desde el fin de semana del 12 de diciembre. el descuento se aplica con el enlace de la productora.  -15% 30/06/2027 juny junio teatre teatro">
+  <div class="lg"><span class="lgtxt">Drácula</span></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Drácula, una comedia terrorífica</h3><div class="place">Rooftop Lírico · Madrid</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. El descompte s&#x27;aplica amb l&#x27;enllaç de la productora.</p>
+    <div class="code nocode"><span>Codi</span><em>Sense codi: s'aplica amb l'enllaç</em></div>
+    <div class="until">Vàlid fins al <time datetime="2027-06-30">30/06/2027</time></div>
+    <a class="btn" href="https://tickets.oneboxtds.com/terrazalirico/events/56229" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-17" data-s="teatre texas barcelona 25 % en tots els espectacles de teatre. grups que hi van el mateix dia: 30 %, a taquilla. 25 % en todos los espectáculos de teatro. grupos el mismo día: 30 %, en taquilla. cbgrupbarna25 -25% 17/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/teatre-texas.svg" alt="Logo Teatre Texas" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Texas</h3><div class="place">Barcelona</div></div><div class="adv">-25%</div></div>
+    <p class="desc">25 % en tots els espectacles de teatre. Grups que hi van el mateix dia: 30 %, a taquilla.</p>
+    <div class="code"><span>Codi</span><code>CBGRUPBARNA25</code><button class="copy" type="button" data-c="CBGRUPBARNA25">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-07-17">17/07/2027</time></div>
+    <a class="btn" href="https://espaitexas.cat/teatre/" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-31" data-s="antic teatre barcelona entrada a 12 € a tota la programació, comprant a la web del teatre. entrada a 12 € en toda la programación, comprando en la web del teatro. territori12 12 € 31/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/antic-teatre.png" alt="Logo Antic Teatre" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Antic Teatre</h3><div class="place">Barcelona</div></div><div class="adv">12 €</div></div>
+    <p class="desc">Entrada a 12 € a tota la programació, comprant a la web del teatre.</p>
+    <div class="code"><span>Codi</span><code>TERRITORI12</code><button class="copy" type="button" data-c="TERRITORI12">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-07-31">31/07/2027</time></div>
+    <a class="btn" href="https://www.anticteatre.com/" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-31" data-s="teatro infanta isabel madrid 15 % a tota la programació, fins a 20 localitats per sessió. només a la web del teatre. 15 % en toda la programación, hasta 20 localidades por sesión. solo en la web del teatro. cbgrupbarna -15% 31/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/infanta-isabel.svg" alt="Logo Teatro Infanta Isabel" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatro Infanta Isabel</h3><div class="place">Madrid</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % a tota la programació, fins a 20 localitats per sessió. Només a la web del teatre.</p>
+    <div class="code"><span>Codi</span><code>CBGRUPBARNA</code><button class="copy" type="button" data-c="CBGRUPBARNA">Copiar</button></div>
+    <div class="until">Vàlid fins al <time datetime="2027-07-31">31/07/2027</time></div>
+    <a class="btn" href="https://www.teatroinfantaisabel.es/espectaculos/" target="_blank" rel="noopener">Comprar entrades ↗</a>
+  </div></li>
+  </ul>
+  <section class="agenda" id="agenda-ca"><h2 class="sec">Agenda: funcions amb descompte</h2><p class="intro">Espectacles concrets amb el descompte del club, per data. Entra a la fitxa per veure totes les sessions.</p><ul><li class="ag" data-until="2026-12-03" data-s="03/12/2026 desembre diciembre grosso modo teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-03">3 des.</time>
+  <div class="agt"><strong>Grosso modo</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/andres-fajngold-grosso-modo/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-08" data-s="08/12/2026 desembre diciembre una història certa sobre la mentida teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-08">8 des.</time>
+  <div class="agt"><strong>Una història certa sobre la mentida</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/una-historia-certa-sobre-la-mentida/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-10" data-s="10/12/2026 desembre diciembre no ho hauria de fer teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-10">10 des.</time>
+  <div class="agt"><strong>No ho hauria de fer</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/no-ho-hauria-de-fer/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-12" data-s="12/12/2026 desembre diciembre acorar teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-12">12 des.</time>
+  <div class="agt"><strong>Acorar</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/acorar/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-12" data-s="12/12/2026 desembre diciembre drácula, una comedia terrorífica rooftop lírico · madrid -15%  agenda funció función teatre teatro"><time datetime="2026-12-12">12 des.</time>
+  <div class="agt"><strong>Drácula, una comedia terrorífica</strong><span>Rooftop Lírico · Madrid</span></div><b class="agd">-15%</b>
+  <a class="agb" href="https://tickets.oneboxtds.com/terrazalirico/events/56229" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-13" data-s="13/12/2026 desembre diciembre rita teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-13">13 des.</time>
+  <div class="agt"><strong>Rita</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/rita/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-16" data-s="16/12/2026 desembre diciembre l&#x27;estiueig teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-16">16 des.</time>
+  <div class="agt"><strong>L&#x27;estiueig</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/lestiueig/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-20" data-s="20/12/2026 desembre diciembre quería ser maricón pero nací sudaca àtic 22 · tantarantana 14 € cbarna agenda funció función teatre teatro"><time datetime="2026-12-20">20 des.</time>
+  <div class="agt"><strong>Quería ser maricón pero nací sudaca</strong><span>Àtic 22 · Tantarantana</span></div><b class="agd">14 €</b>
+  <code class="agc">CBARNA</code><a class="agb" href="https://tantarantana.com/production/queria-ser-maricon-pero-naci-sudaca-teatre-temporada-26-27/" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2026-12-28" data-s="28/12/2026 desembre diciembre soulful christmas teatre poliorama -10% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2026-12-28">28 des.</time>
+  <div class="agt"><strong>Soulful Christmas</strong><span>Teatre Poliorama</span></div><b class="agd">-10%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/soulful-christmas?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-01-12" data-s="12/01/2027 gener enero un tal quixot teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-01-12">12 gen.</time>
+  <div class="agt"><strong>Un tal Quixot</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/un-tal-quixot?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-01-29" data-s="29/01/2027 gener enero les dones piñeiro teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-01-29">29 gen.</time>
+  <div class="agt"><strong>Les dones Piñeiro</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/les-dones-pineiro?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-02-08" data-s="08/02/2027 febrer febrero cyrano teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-02-08">8 febr.</time>
+  <div class="agt"><strong>Cyrano</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/cyrano?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-02-13" data-s="13/02/2027 febrer febrero al·lèrgiques al pol·len razzmatazz · barcelona -15% barna15 agenda funció función música musica concert concierto"><time datetime="2027-02-13">13 febr.</time>
+  <div class="agt"><strong>Al·lèrgiques al Pol·len</strong><span>Razzmatazz · Barcelona</span></div><b class="agd">-15%</b>
+  <code class="agc">BARNA15</code><a class="agb" href="https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-02-21" data-s="21/02/2027 febrer febrero màgic pablo: el gran repte teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-02-21">21 febr.</time>
+  <div class="agt"><strong>Màgic Pablo: El Gran Repte</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/magic-pablo-el-gran-repte?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-02-28" data-s="28/02/2027 febrer febrero i love rock and roll teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-02-28">28 febr.</time>
+  <div class="agt"><strong>I Love Rock and Roll</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/i-love-rock-and-roll---rock-en-familia?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-03-02" data-s="02/03/2027 març marzo jana, el musical teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-03-02">2 març</time>
+  <div class="agt"><strong>Jana, el musical</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/jana-el-musical?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-04-04" data-s="04/04/2027 abril abril amazing michael teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-04-04">4 abr.</time>
+  <div class="agt"><strong>Amazing Michael</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/amazing-michael?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li><li class="ag" data-until="2027-04-22" data-s="22/04/2027 abril abril dakota teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-04-22">22 abr.</time>
+  <div class="agt"><strong>Dakota</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/dakota?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entrades ↗</a></li></ul></section>
+  <section class="sortejos" id="sortejos-ca"><h2 class="sec">Calendari de sortejos</h2><p class="intro">Quan publicarem aproximadament cada sorteig d'entrades a l'Instagram del club (@cbgrupbarna). Les dates són orientatives i poden canviar.</p><ul><li class="so" data-until="2027-01-23" data-s="14/01/2027 gener enero cavitat f. antic teatre 23/01/2027 gener enero sorteig sorteo entrades entradas gratis teatre teatro"><span class="when">Publicació aprox. <b>mitjans de gener</b></span>
+  <div class="agt"><strong>Cavitat f.</strong><span>Antic Teatre · funció el 23 gen.</span></div><span class="prize">2 entrades dobles</span></li><li class="so" data-until="2027-02-13" data-s="26/01/2027 gener enero macaco sala apolo 13/02/2027 febrer febrero sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicació aprox. <b>finals de gener</b></span>
+  <div class="agt"><strong>Macaco</strong><span>Sala Apolo · funció el 13 febr.</span></div><span class="prize">2 entrades dobles</span></li><li class="so" data-until="2027-02-13" data-s="01/02/2027 febrer febrero al·lèrgiques al pol·len razzmatazz 13/02/2027 febrer febrero sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicació aprox. <b>principis de febrer</b></span>
+  <div class="agt"><strong>Al·lèrgiques al Pol·len</strong><span>Razzmatazz · funció el 13 febr.</span></div><span class="prize">2 entrades dobles</span></li><li class="so" data-until="2027-04-09" data-s="22/03/2027 març marzo mr. kilombo la nau 09/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicació aprox. <b>finals de març</b></span>
+  <div class="agt"><strong>Mr. Kilombo</strong><span>La Nau · funció el 9 abr.</span></div><span class="prize">2 entrades dobles</span></li><li class="so" data-until="2027-04-14" data-s="01/04/2027 abril abril balkan paradise orchestra razzmatazz 2 14/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicació aprox. <b>principis d'abril</b></span>
+  <div class="agt"><strong>Balkan Paradise Orchestra</strong><span>Razzmatazz 2 · funció el 14 abr.</span></div><span class="prize">2 entrades dobles</span></li><li class="so" data-until="2027-04-24" data-s="12/04/2027 abril abril carmen y maría  24/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicació aprox. <b>mitjans d'abril</b></span>
+  <div class="agt"><strong>Carmen y María</strong><span>Sala per confirmar · funció el 24 abr.</span></div><span class="prize">2 entrades dobles</span></li></ul></section>
+  <section class="faq"><h2 class="sec">Preguntes freqüents</h2><section class="qa"><h3>Quins descomptes de teatre i concerts té el CB Grup Barna?</h3><p>El CB Grup Barna té 9 descomptes confirmats: Teatre Borràs, Palau de la Música Catalana, Montebello, Teatre Poliorama, Tantarantana, Drácula, una comedia terrorífica, Teatre Texas, Antic Teatre, Teatro Infanta Isabel. Van del 15 % al 50 % o a preu fix (12 € a l&#x27;Antic Teatre, 14 € al Tantarantana). Cada sala aplica el codi del club a la seva web oficial.</p></section><section class="qa"><h3>Qui pot fer servir els descomptes de Barna Cultura?</h3><p>Qualsevol persona de la comunitat del CB Grup Barna: socis i sòcies, famílies, jugadors i jugadores, entrenadors i seguidors del club. No es demana carnet de soci ni cap acreditació; n&#x27;hi ha prou amb introduir el codi del club en fer la compra.</p></section><section class="qa"><h3>Com s&#x27;aplica el codi de descompte a les entrades?</h3><p>Entra a la web oficial del teatre o sala amb el botó «Comprar entrades», tria la funció i escriu el codi del Barna al camp de codi promocional abans de pagar. Al Palau de la Música el descompte ja s&#x27;aplica amb l&#x27;enllaç. Alguns teatres també l&#x27;accepten a taquilla.</p></section><section class="qa"><h3>El club ven les entrades o cobra alguna comissió?</h3><p>No. El CB Grup Barna no ven entrades ni cobra res: la compra es fa directament a cada teatre o sala, i el descompte és un acord de col·laboració entre el club i l&#x27;equipament cultural. Les condicions (dates, places, límits) les fixa cada sala.</p></section><section class="qa"><h3>Quan es publiquen els sortejos d&#x27;entrades del CB Grup Barna?</h3><p>Els sortejos d&#x27;entrades es publiquen a l&#x27;Instagram del club, @cbgrupbarna. En aquesta pàgina hi ha el calendari aproximat: cada sorteig sol obrir-se unes dues setmanes abans de la funció i reparteix dues entrades dobles. Les bases i la data exacta es publiquen el dia que s&#x27;obre.</p></section><section class="qa"><h3>El codi no funciona, què faig?</h3><p>Comprova que l&#x27;espectacle i la data entren a la promoció i que el codi està escrit exactament igual, amb majúscules. Algunes ofertes tenen places limitades. Si tot i així falla, escriu a voluntaris@cbgrupbarna.info i el club ho consultarà amb la sala.</p></section></section>
+  </div>
+<div data-lang="es" lang="es" hidden>
+  <section class="hero">
+    <div>
+      <span class="kicker">Ventajas del club</span>
+      <h1>Barna <span>Cultura</span></h1>
+      <p class="lead">Descuentos confirmados en teatro, conciertos y música. Usa el código del Barna y compra directamente en la web de cada sala.</p>
+      <ul class="who"><li>Socios y socias</li><li>Familias</li><li>Seguidores del club</li></ul>
+    </div>
+    <figure class="reel">
+      <video src="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-reel.mp4" poster="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-poster.jpg" controls playsinline preload="none" aria-label="Reel Barna Cultura"></video>
+    </figure>
+  </section>
+  <section class="summary"><h2>En resumen</h2><p><strong>El CB Grup Barna, club de baloncesto de formación del Clot (Sant Martí, Barcelona) desde 1965, ofrece 9 descuentos vigentes en teatros y conciertos a toda su comunidad. Están abiertos a socios, familias y seguidores, sin carnet: solo hay que introducir el código del club al comprar en la web de cada sala.</strong></p></section>
+  <section class="how"><h2>Cómo funciona</h2><ol><li><strong>Elige el espectáculo</strong><span>Mira los descuentos vigentes y entra en la web de la sala.</span></li><li><strong>Copia el código</strong><span>Pégalo en el pago o dilo en taquilla.</span></li><li><strong>Disfrútalo</strong><span>No hace falta ser socio: abierto a toda la comunidad del Barna.</span></li></ol></section>
+  <div class="search" role="search">
+    <label for="q-es" class="sr">Buscar en el portal Barna Cultura</label>
+    <input id="q-es" type="search" placeholder="Busca: obra, sala, mes, música, Madrid, código…" autocomplete="off">
+    <p id="qinfo-es" class="qinfo" aria-live="polite"></p>
+  </div>
+  <h2 class="sec">Descuentos vigentes</h2>
+  <div class="filters" role="group">
+    <button type="button" data-f="all" aria-pressed="true">Todos</button>
+    <button type="button" data-f="teatre" aria-pressed="false">Teatro</button>
+    <button type="button" data-f="musica" aria-pressed="false">Música y conciertos</button>
+  </div>
+  <ul class="grid" id="grid-es">
+<li class="card" data-cat="teatre" data-until="2026-12-06" data-s="teatre borràs · balañá en viu barcelona 25 % a «les coses excepcionals». 25 % en «les coses excepcionals». entita25ce -25% 06/12/2026 desembre diciembre teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/balana.svg" alt="Logo Teatre Borràs · Balañá en Viu" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Borràs · Balañá en Viu</h3><div class="place">Barcelona</div></div><div class="adv">-25%</div></div>
+    <p class="desc">25 % en «Les coses excepcionals».</p>
+    <div class="code"><span>Código</span><code>ENTITA25CE</code><button class="copy" type="button" data-c="ENTITA25CE">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2026-12-06">06/12/2026</time><span class="soon">Acaba pronto</span></div>
+    <a class="btn" href="https://www.balanaenviu.com/espectaculo/lescosesexcepcionals" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="musica" data-until="2027-01-10" data-s="palau de la música catalana barcelona 20 % al cicle nadal al palau (6 des. – 10 gen.): el trencanous, concert d&#x27;any nou, les quatre estacions, el messies i més. el descompte ja s&#x27;aplica amb l&#x27;enllaç. 20 % en el ciclo nadal al palau (6 dic. – 10 ene.): el cascanueces, concierto de año nuevo, las cuatro estaciones, el mesías y más. el descuento ya se aplica con el enlace. cbgbarna -20% 10/01/2027 gener enero música musica concert concierto">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/palau-musica-catalana.svg" alt="Logo Palau de la Música Catalana" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Palau de la Música Catalana</h3><div class="place">Barcelona</div></div><div class="adv">-20%</div></div>
+    <p class="desc">20 % en el ciclo Nadal al Palau (6 dic. – 10 ene.): El Cascanueces, Concierto de Año Nuevo, Las cuatro estaciones, El Mesías y más. El descuento ya se aplica con el enlace.</p>
+    <div class="code"><span>Código</span><code>CBGBarna</code><button class="copy" type="button" data-c="CBGBarna">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-01-10">10/01/2027</time></div>
+    <a class="btn" href="https://entrades.palaumusica.cat/list/partnerAdvantage?code=CBGBarna" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="musica" data-until="2027-02-13" data-s="montebello · al·lèrgiques al pol·len razzmatazz 1 · barcelona 15 % al concert d&#x27;al·lèrgiques al pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte. 15 % en el concierto de al·lèrgiques al pol·len, 13 de febrero de 2027 (puertas 20:00). 50 entradas con descuento. barna15 -15% 13/02/2027 febrer febrero música musica concert concierto">
+  <div class="lg dark"><img src="https://cultura.cbgrupbarna.info/logos/montebello.png" alt="Logo Montebello · Al·lèrgiques al Pol·len" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Montebello · Al·lèrgiques al Pol·len</h3><div class="place">Razzmatazz 1 · Barcelona</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % en el concierto de Al·lèrgiques al Pol·len, 13 de febrero de 2027 (puertas 20:00). 50 entradas con descuento.</p>
+    <div class="code"><span>Código</span><code>BARNA15</code><button class="copy" type="button" data-c="BARNA15">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-02-13">13/02/2027</time></div>
+    <a class="btn" href="https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-05-16" data-s="teatre poliorama barcelona 10 %, 15 % o 20 % segons l&#x27;obra. fins a 9 entrades per compra en línia. grups de 10 o més: top grups. 10 %, 15 % o 20 % según la obra. hasta 9 entradas por compra online. grupos de 10 o más: top grups. cbgrupbarna -20% 16/05/2027 maig mayo teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/poliorama.png" alt="Logo Teatre Poliorama" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Poliorama</h3><div class="place">Barcelona</div></div><div class="adv">-20%</div></div>
+    <p class="desc">10 %, 15 % o 20 % según la obra. Hasta 9 entradas por compra online. Grupos de 10 o más: Top Grups.</p>
+    <div class="code"><span>Código</span><code>CBGRUPBARNA</code><button class="copy" type="button" data-c="CBGRUPBARNA">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-05-16">16/05/2027</time></div>
+    <a class="btn" href="https://teatrepoliorama.koobin.com/" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-06-29" data-s="tantarantana barcelona entrada a 14 €, despeses incloses, tota la temporada 2026-27. el festival rbls i funcions amb tarifa especial poden tenir un altre preu. entrada a 14 €, gastos incluidos, toda la temporada 2026-27. el festival rbls y funciones con tarifa especial pueden variar. cbarna 14 € 29/06/2027 juny junio teatre teatro">
+  <div class="lg dark"><img src="https://cultura.cbgrupbarna.info/logos/tantarantana.png" alt="Logo Tantarantana" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Tantarantana</h3><div class="place">Barcelona</div></div><div class="adv">14 €</div></div>
+    <p class="desc">Entrada a 14 €, gastos incluidos, toda la temporada 2026-27. El Festival RBLS y funciones con tarifa especial pueden variar.</p>
+    <div class="code"><span>Código</span><code>CBARNA</code><button class="copy" type="button" data-c="CBARNA">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-06-29">29/06/2027</time></div>
+    <a class="btn" href="https://tantarantana.com/programacio/" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-06-30" data-s="drácula, una comedia terrorífica rooftop lírico · madrid 15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. el descompte s&#x27;aplica amb l&#x27;enllaç de la productora. 15 % para familias en las funciones de sábado por la tarde y domingo, desde el fin de semana del 12 de diciembre. el descuento se aplica con el enlace de la productora.  -15% 30/06/2027 juny junio teatre teatro">
+  <div class="lg"><span class="lgtxt">Drácula</span></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Drácula, una comedia terrorífica</h3><div class="place">Rooftop Lírico · Madrid</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % para familias en las funciones de sábado por la tarde y domingo, desde el fin de semana del 12 de diciembre. El descuento se aplica con el enlace de la productora.</p>
+    <div class="code nocode"><span>Código</span><em>Sin código: se aplica con el enlace</em></div>
+    <div class="until">Válido hasta el <time datetime="2027-06-30">30/06/2027</time></div>
+    <a class="btn" href="https://tickets.oneboxtds.com/terrazalirico/events/56229" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-17" data-s="teatre texas barcelona 25 % en tots els espectacles de teatre. grups que hi van el mateix dia: 30 %, a taquilla. 25 % en todos los espectáculos de teatro. grupos el mismo día: 30 %, en taquilla. cbgrupbarna25 -25% 17/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/teatre-texas.svg" alt="Logo Teatre Texas" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatre Texas</h3><div class="place">Barcelona</div></div><div class="adv">-25%</div></div>
+    <p class="desc">25 % en todos los espectáculos de teatro. Grupos el mismo día: 30 %, en taquilla.</p>
+    <div class="code"><span>Código</span><code>CBGRUPBARNA25</code><button class="copy" type="button" data-c="CBGRUPBARNA25">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-07-17">17/07/2027</time></div>
+    <a class="btn" href="https://espaitexas.cat/teatre/" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-31" data-s="antic teatre barcelona entrada a 12 € a tota la programació, comprant a la web del teatre. entrada a 12 € en toda la programación, comprando en la web del teatro. territori12 12 € 31/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/antic-teatre.png" alt="Logo Antic Teatre" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Antic Teatre</h3><div class="place">Barcelona</div></div><div class="adv">12 €</div></div>
+    <p class="desc">Entrada a 12 € en toda la programación, comprando en la web del teatro.</p>
+    <div class="code"><span>Código</span><code>TERRITORI12</code><button class="copy" type="button" data-c="TERRITORI12">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-07-31">31/07/2027</time></div>
+    <a class="btn" href="https://www.anticteatre.com/" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+<li class="card" data-cat="teatre" data-until="2027-07-31" data-s="teatro infanta isabel madrid 15 % a tota la programació, fins a 20 localitats per sessió. només a la web del teatre. 15 % en toda la programación, hasta 20 localidades por sesión. solo en la web del teatro. cbgrupbarna -15% 31/07/2027 juliol julio teatre teatro">
+  <div class="lg"><img src="https://cultura.cbgrupbarna.info/logos/infanta-isabel.svg" alt="Logo Teatro Infanta Isabel" width="200" height="72" loading="lazy"></div>
+  <div class="body">
+    <div class="row"><div><h3 class="name">Teatro Infanta Isabel</h3><div class="place">Madrid</div></div><div class="adv">-15%</div></div>
+    <p class="desc">15 % en toda la programación, hasta 20 localidades por sesión. Solo en la web del teatro.</p>
+    <div class="code"><span>Código</span><code>CBGRUPBARNA</code><button class="copy" type="button" data-c="CBGRUPBARNA">Copiar</button></div>
+    <div class="until">Válido hasta el <time datetime="2027-07-31">31/07/2027</time></div>
+    <a class="btn" href="https://www.teatroinfantaisabel.es/espectaculos/" target="_blank" rel="noopener">Comprar entradas ↗</a>
+  </div></li>
+  </ul>
+  <section class="agenda" id="agenda-es"><h2 class="sec">Agenda: funciones con descuento</h2><p class="intro">Espectáculos concretos con el descuento del club, por fecha. Entra en la ficha para ver todas las sesiones.</p><ul><li class="ag" data-until="2026-12-03" data-s="03/12/2026 desembre diciembre grosso modo teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-03">3 dic.</time>
+  <div class="agt"><strong>Grosso modo</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/andres-fajngold-grosso-modo/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-08" data-s="08/12/2026 desembre diciembre una història certa sobre la mentida teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-08">8 dic.</time>
+  <div class="agt"><strong>Una història certa sobre la mentida</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/una-historia-certa-sobre-la-mentida/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-10" data-s="10/12/2026 desembre diciembre no ho hauria de fer teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-10">10 dic.</time>
+  <div class="agt"><strong>No ho hauria de fer</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/no-ho-hauria-de-fer/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-12" data-s="12/12/2026 desembre diciembre acorar teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-12">12 dic.</time>
+  <div class="agt"><strong>Acorar</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/acorar/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-12" data-s="12/12/2026 desembre diciembre drácula, una comedia terrorífica rooftop lírico · madrid -15%  agenda funció función teatre teatro"><time datetime="2026-12-12">12 dic.</time>
+  <div class="agt"><strong>Drácula, una comedia terrorífica</strong><span>Rooftop Lírico · Madrid</span></div><b class="agd">-15%</b>
+  <a class="agb" href="https://tickets.oneboxtds.com/terrazalirico/events/56229" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-13" data-s="13/12/2026 desembre diciembre rita teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-13">13 dic.</time>
+  <div class="agt"><strong>Rita</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/rita/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-16" data-s="16/12/2026 desembre diciembre l&#x27;estiueig teatre texas -25% cbgrupbarna25 agenda funció función teatre teatro"><time datetime="2026-12-16">16 dic.</time>
+  <div class="agt"><strong>L&#x27;estiueig</strong><span>Teatre Texas</span></div><b class="agd">-25%</b>
+  <code class="agc">CBGRUPBARNA25</code><a class="agb" href="https://espaitexas.cat/espectacle/lestiueig/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-20" data-s="20/12/2026 desembre diciembre quería ser maricón pero nací sudaca àtic 22 · tantarantana 14 € cbarna agenda funció función teatre teatro"><time datetime="2026-12-20">20 dic.</time>
+  <div class="agt"><strong>Quería ser maricón pero nací sudaca</strong><span>Àtic 22 · Tantarantana</span></div><b class="agd">14 €</b>
+  <code class="agc">CBARNA</code><a class="agb" href="https://tantarantana.com/production/queria-ser-maricon-pero-naci-sudaca-teatre-temporada-26-27/" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2026-12-28" data-s="28/12/2026 desembre diciembre soulful christmas teatre poliorama -10% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2026-12-28">28 dic.</time>
+  <div class="agt"><strong>Soulful Christmas</strong><span>Teatre Poliorama</span></div><b class="agd">-10%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/soulful-christmas?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-01-12" data-s="12/01/2027 gener enero un tal quixot teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-01-12">12 ene.</time>
+  <div class="agt"><strong>Un tal Quixot</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/un-tal-quixot?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-01-29" data-s="29/01/2027 gener enero les dones piñeiro teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-01-29">29 ene.</time>
+  <div class="agt"><strong>Les dones Piñeiro</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/les-dones-pineiro?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-02-08" data-s="08/02/2027 febrer febrero cyrano teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-02-08">8 feb.</time>
+  <div class="agt"><strong>Cyrano</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/cyrano?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-02-13" data-s="13/02/2027 febrer febrero al·lèrgiques al pol·len razzmatazz · barcelona -15% barna15 agenda funció función música musica concert concierto"><time datetime="2027-02-13">13 feb.</time>
+  <div class="agt"><strong>Al·lèrgiques al Pol·len</strong><span>Razzmatazz · Barcelona</span></div><b class="agd">-15%</b>
+  <code class="agc">BARNA15</code><a class="agb" href="https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-02-21" data-s="21/02/2027 febrer febrero màgic pablo: el gran repte teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-02-21">21 feb.</time>
+  <div class="agt"><strong>Màgic Pablo: El Gran Repte</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/magic-pablo-el-gran-repte?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-02-28" data-s="28/02/2027 febrer febrero i love rock and roll teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-02-28">28 feb.</time>
+  <div class="agt"><strong>I Love Rock and Roll</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/i-love-rock-and-roll---rock-en-familia?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-03-02" data-s="02/03/2027 març marzo jana, el musical teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-03-02">2 mar.</time>
+  <div class="agt"><strong>Jana, el musical</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/jana-el-musical?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-04-04" data-s="04/04/2027 abril abril amazing michael teatre poliorama -15% cbgrupbarna agenda funció función música musica concert concierto"><time datetime="2027-04-04">4 abr.</time>
+  <div class="agt"><strong>Amazing Michael</strong><span>Teatre Poliorama</span></div><b class="agd">-15%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/amazing-michael?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li><li class="ag" data-until="2027-04-22" data-s="22/04/2027 abril abril dakota teatre poliorama -20% cbgrupbarna agenda funció función teatre teatro"><time datetime="2027-04-22">22 abr.</time>
+  <div class="agt"><strong>Dakota</strong><span>Teatre Poliorama</span></div><b class="agd">-20%</b>
+  <code class="agc">CBGRUPBARNA</code><a class="agb" href="https://teatrepoliorama.koobin.com/ca/dakota?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg" target="_blank" rel="noopener">Comprar entradas ↗</a></li></ul></section>
+  <section class="sortejos" id="sortejos-es"><h2 class="sec">Calendario de sorteos</h2><p class="intro">Cuándo publicaremos aproximadamente cada sorteo de entradas en el Instagram del club (@cbgrupbarna). Las fechas son orientativas y pueden cambiar.</p><ul><li class="so" data-until="2027-01-23" data-s="14/01/2027 gener enero cavitat f. antic teatre 23/01/2027 gener enero sorteig sorteo entrades entradas gratis teatre teatro"><span class="when">Publicación aprox. <b>mediados de enero</b></span>
+  <div class="agt"><strong>Cavitat f.</strong><span>Antic Teatre · función el 23 ene.</span></div><span class="prize">2 entradas dobles</span></li><li class="so" data-until="2027-02-13" data-s="26/01/2027 gener enero macaco sala apolo 13/02/2027 febrer febrero sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicación aprox. <b>finales de enero</b></span>
+  <div class="agt"><strong>Macaco</strong><span>Sala Apolo · función el 13 feb.</span></div><span class="prize">2 entradas dobles</span></li><li class="so" data-until="2027-02-13" data-s="01/02/2027 febrer febrero al·lèrgiques al pol·len razzmatazz 13/02/2027 febrer febrero sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicación aprox. <b>principios de febrero</b></span>
+  <div class="agt"><strong>Al·lèrgiques al Pol·len</strong><span>Razzmatazz · función el 13 feb.</span></div><span class="prize">2 entradas dobles</span></li><li class="so" data-until="2027-04-09" data-s="22/03/2027 març marzo mr. kilombo la nau 09/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicación aprox. <b>finales de marzo</b></span>
+  <div class="agt"><strong>Mr. Kilombo</strong><span>La Nau · función el 9 abr.</span></div><span class="prize">2 entradas dobles</span></li><li class="so" data-until="2027-04-14" data-s="01/04/2027 abril abril balkan paradise orchestra razzmatazz 2 14/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicación aprox. <b>principios de abril</b></span>
+  <div class="agt"><strong>Balkan Paradise Orchestra</strong><span>Razzmatazz 2 · función el 14 abr.</span></div><span class="prize">2 entradas dobles</span></li><li class="so" data-until="2027-04-24" data-s="12/04/2027 abril abril carmen y maría  24/04/2027 abril abril sorteig sorteo entrades entradas gratis música musica concert concierto"><span class="when">Publicación aprox. <b>mediados de abril</b></span>
+  <div class="agt"><strong>Carmen y María</strong><span>Sala por confirmar · función el 24 abr.</span></div><span class="prize">2 entradas dobles</span></li></ul></section>
+  <section class="faq"><h2 class="sec">Preguntas frecuentes</h2><section class="qa"><h3>¿Qué descuentos de teatro y conciertos tiene el CB Grup Barna?</h3><p>El CB Grup Barna tiene 9 descuentos confirmados: Teatre Borràs, Palau de la Música Catalana, Montebello, Teatre Poliorama, Tantarantana, Drácula, una comedia terrorífica, Teatre Texas, Antic Teatre, Teatro Infanta Isabel. Van del 15 % al 50 % o a precio fijo (12 € en el Antic Teatre, 14 € en el Tantarantana). Cada sala aplica el código del club en su web oficial.</p></section><section class="qa"><h3>¿Quién puede usar los descuentos de Barna Cultura?</h3><p>Cualquier persona de la comunidad del CB Grup Barna: socios y socias, familias, jugadores y jugadoras, entrenadores y seguidores del club. No se pide carnet de socio ni ninguna acreditación; basta con introducir el código del club al hacer la compra.</p></section><section class="qa"><h3>¿Cómo se aplica el código de descuento a las entradas?</h3><p>Entra en la web oficial del teatro o sala con el botón «Comprar entradas», elige la función y escribe el código del Barna en el campo de código promocional antes de pagar. En el Palau de la Música el descuento ya se aplica con el enlace. Algunos teatros también lo aceptan en taquilla.</p></section><section class="qa"><h3>¿El club vende las entradas o cobra alguna comisión?</h3><p>No. El CB Grup Barna no vende entradas ni cobra nada: la compra se hace directamente en cada teatro o sala, y el descuento es un acuerdo de colaboración entre el club y el equipamiento cultural. Las condiciones (fechas, plazas, límites) las fija cada sala.</p></section><section class="qa"><h3>¿Cuándo se publican los sorteos de entradas del CB Grup Barna?</h3><p>Los sorteos de entradas se publican en el Instagram del club, @cbgrupbarna. En esta página está el calendario aproximado: cada sorteo suele abrirse unas dos semanas antes de la función y reparte dos entradas dobles. Las bases y la fecha exacta se publican el día que se abre.</p></section><section class="qa"><h3>El código no funciona, ¿qué hago?</h3><p>Comprueba que el espectáculo y la fecha entran en la promoción y que el código está escrito exactamente igual, con mayúsculas. Algunas ofertas tienen plazas limitadas. Si aun así falla, escribe a voluntaris@cbgrupbarna.info y el club lo consultará con la sala.</p></section></section>
+  </div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://cbgrupbarna.com/barna-cultura/#page", "url": "https://cbgrupbarna.com/barna-cultura/", "name": "Descomptes en teatre i concerts · Barna Cultura", "description": "Descomptes en teatres i concerts de Barcelona per a socis, famílies i seguidors del CB Grup Barna: Texas, Tantarantana, Poliorama, Palau de la Música i més.", "inLanguage": "ca", "dateModified": "2026-12-02", "isPartOf": {"@type": "WebSite", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/"}, "publisher": {"@type": "SportsClub", "name": "CB Grup Barna", "url": "https://cbgrupbarna.com/", "sameAs": ["https://www.instagram.com/cbgrupbarna/"]}, "audience": {"@type": "Audience", "audienceType": "Socis i sòcies, Famílies, Seguidors del club"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CB Grup Barna", "item": "https://cbgrupbarna.com/"}, {"@type": "ListItem", "position": 2, "name": "Barna Cultura", "item": "https://cbgrupbarna.com/barna-cultura/"}]}, "mainEntity": {"@type": "ItemList", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Offer", "name": "Teatre Borràs · Balañá en Viu -25%", "description": "25 % a «Les coses excepcionals».", "url": "https://www.balanaenviu.com/espectaculo/lescosesexcepcionals", "validThrough": "2026-12-06", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Teatre Borràs"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Offer", "name": "Palau de la Música Catalana -20%", "description": "20 % al cicle Nadal al Palau (6 des. – 10 gen.): El Trencanous, Concert d'Any Nou, Les quatre estacions, El Messies i més. El descompte ja s'aplica amb l'enllaç.", "url": "https://entrades.palaumusica.cat/list/partnerAdvantage?code=CBGBarna", "validThrough": "2027-01-10", "availability": "https://schema.org/InStock", "category": "Music", "offeredBy": {"@type": "Organization", "name": "Palau de la Música Catalana"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Offer", "name": "Montebello · Al·lèrgiques al Pol·len -15%", "description": "15 % al concert d'Al·lèrgiques al Pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte.", "url": "https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca", "validThrough": "2027-02-13", "availability": "https://schema.org/InStock", "category": "Music", "offeredBy": {"@type": "Organization", "name": "Montebello"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Offer", "name": "Teatre Poliorama -20%", "description": "10 %, 15 % o 20 % segons l'obra. Fins a 9 entrades per compra en línia. Grups de 10 o més: Top Grups.", "url": "https://teatrepoliorama.koobin.com/", "validThrough": "2027-05-16", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Teatre Poliorama"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Offer", "name": "Tantarantana 14 €", "description": "Entrada a 14 €, despeses incloses, tota la temporada 2026-27. El Festival RBLS i funcions amb tarifa especial poden tenir un altre preu.", "url": "https://tantarantana.com/programacio/", "validThrough": "2027-06-29", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Tantarantana"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Offer", "name": "Drácula, una comedia terrorífica -15%", "description": "15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. El descompte s'aplica amb l'enllaç de la productora.", "url": "https://tickets.oneboxtds.com/terrazalirico/events/56229", "validThrough": "2027-06-30", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Drácula, una comedia terrorífica"}, "areaServed": "Madrid"}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Offer", "name": "Teatre Texas -25%", "description": "25 % en tots els espectacles de teatre. Grups que hi van el mateix dia: 30 %, a taquilla.", "url": "https://espaitexas.cat/teatre/", "validThrough": "2027-07-17", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Teatre Texas"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Offer", "name": "Antic Teatre 12 €", "description": "Entrada a 12 € a tota la programació, comprant a la web del teatre.", "url": "https://www.anticteatre.com/", "validThrough": "2027-07-31", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Antic Teatre"}, "areaServed": "Barcelona"}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Offer", "name": "Teatro Infanta Isabel -15%", "description": "15 % a tota la programació, fins a 20 localitats per sessió. Només a la web del teatre.", "url": "https://www.teatroinfantaisabel.es/espectaculos/", "validThrough": "2027-07-31", "availability": "https://schema.org/InStock", "category": "Theater", "offeredBy": {"@type": "Organization", "name": "Teatro Infanta Isabel"}, "areaServed": "Madrid"}}]}}, {"@type": "FAQPage", "@id": "https://cbgrupbarna.com/barna-cultura/#faq", "inLanguage": "ca", "mainEntity": [{"@type": "Question", "name": "Quins descomptes de teatre i concerts té el CB Grup Barna?", "acceptedAnswer": {"@type": "Answer", "text": "El CB Grup Barna té 9 descomptes confirmats: Teatre Borràs, Palau de la Música Catalana, Montebello, Teatre Poliorama, Tantarantana, Drácula, una comedia terrorífica, Teatre Texas, Antic Teatre, Teatro Infanta Isabel. Van del 15 % al 50 % o a preu fix (12 € a l'Antic Teatre, 14 € al Tantarantana). Cada sala aplica el codi del club a la seva web oficial."}}, {"@type": "Question", "name": "Qui pot fer servir els descomptes de Barna Cultura?", "acceptedAnswer": {"@type": "Answer", "text": "Qualsevol persona de la comunitat del CB Grup Barna: socis i sòcies, famílies, jugadors i jugadores, entrenadors i seguidors del club. No es demana carnet de soci ni cap acreditació; n'hi ha prou amb introduir el codi del club en fer la compra."}}, {"@type": "Question", "name": "Com s'aplica el codi de descompte a les entrades?", "acceptedAnswer": {"@type": "Answer", "text": "Entra a la web oficial del teatre o sala amb el botó «Comprar entrades», tria la funció i escriu el codi del Barna al camp de codi promocional abans de pagar. Al Palau de la Música el descompte ja s'aplica amb l'enllaç. Alguns teatres també l'accepten a taquilla."}}, {"@type": "Question", "name": "El club ven les entrades o cobra alguna comissió?", "acceptedAnswer": {"@type": "Answer", "text": "No. El CB Grup Barna no ven entrades ni cobra res: la compra es fa directament a cada teatre o sala, i el descompte és un acord de col·laboració entre el club i l'equipament cultural. Les condicions (dates, places, límits) les fixa cada sala."}}, {"@type": "Question", "name": "Quan es publiquen els sortejos d'entrades del CB Grup Barna?", "acceptedAnswer": {"@type": "Answer", "text": "Els sortejos d'entrades es publiquen a l'Instagram del club, @cbgrupbarna. En aquesta pàgina hi ha el calendari aproximat: cada sorteig sol obrir-se unes dues setmanes abans de la funció i reparteix dues entrades dobles. Les bases i la data exacta es publiquen el dia que s'obre."}}, {"@type": "Question", "name": "El codi no funciona, què faig?", "acceptedAnswer": {"@type": "Answer", "text": "Comprova que l'espectacle i la data entren a la promoció i que el codi està escrit exactament igual, amb majúscules. Algunes ofertes tenen places limitades. Si tot i així falla, escriu a voluntaris@cbgrupbarna.info i el club ho consultarà amb la sala."}}]}]}</script>
+<script>(function(){var R=document.getElementById('cbgb-cultura');if(!R)return;var T={"ca": {"copy": "Copiar", "copied": "Copiat ✓", "empty": "Ara mateix no hi ha descomptes vigents en aquesta categoria.", "sNone": "No hem trobat res. Prova amb una altra paraula.", "sRes": "{n} resultats"}, "es": {"copy": "Copiar", "copied": "Copiado ✓", "empty": "Ahora mismo no hay descuentos vigentes en esta categoría.", "sNone": "No hemos encontrado nada. Prueba con otra palabra.", "sRes": "{n} resultados"}};
+var today=new Date().toISOString().slice(0,10);R.querySelectorAll('[data-until]').forEach(function(c){if(c.dataset.until<today)c.remove();});
+var norm=function(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+function setLang(l){R.querySelectorAll('[data-lang]').forEach(function(d){d.hidden=d.dataset.lang!==l;});
+ R.querySelectorAll('.langbar button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l);});try{localStorage.setItem('bc-lang',l);}catch(e){}}
+R.querySelector('.langbar').addEventListener('click',function(e){var l=e.target.dataset.l;if(l)setLang(l);});
+var saved=null;try{saved=localStorage.getItem('bc-lang');}catch(e){}if(saved==='es'||(!saved&&/^es/.test(navigator.language)))setLang('es');
+R.querySelectorAll('[data-lang]').forEach(function(box){var l=box.dataset.lang,F='all',t=T[l];
+ var items=[].slice.call(box.querySelectorAll('[data-s]'));items.forEach(function(i){i._s=norm(i.dataset.s+' '+i.textContent);});
+ var q=box.querySelector('#q-'+l),info=box.querySelector('#qinfo-'+l);
+ function apply(){var w=norm(q.value.trim()).split(/\s+/).filter(Boolean),n=0;
+  items.forEach(function(i){if(!i.isConnected)return;var okF=!i.classList.contains('card')||F==='all'||i.dataset.cat===F;
+   var okQ=w.every(function(x){return i._s.indexOf(x)>-1;});i.hidden=!(okF&&okQ);if(!i.hidden)n++;});
+  box.querySelectorAll('.agenda,.sortejos').forEach(function(s){s.hidden=![].slice.call(s.querySelectorAll('[data-s]')).some(function(i){return !i.hidden;});});
+  info.textContent=w.length?(n?t.sRes.replace('{n}',n):t.sNone):'';}
+ q.addEventListener('input',apply);
+ box.querySelector('.filters').addEventListener('click',function(e){var f=e.target.dataset.f;if(!f)return;F=f;
+  box.querySelectorAll('.filters button').forEach(function(b){b.setAttribute('aria-pressed',b===e.target);});apply();});
+ box.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c);b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy;},1600);});
+});})();</script>
+</div>
+<!-- /wp:html -->

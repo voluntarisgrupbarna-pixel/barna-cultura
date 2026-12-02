@@ -5,8 +5,7 @@
 Actualitzat / Actualizado: 2026-12-02. Obert a tota la comunitat, sense carnet. El club no ven entrades: es compra a la web de cada sala amb el codi.
 
 ## Pàgines / Páginas
-- [Barna Cultura (català)](https://cultura.cbgrupbarna.info/)
-- [Barna Cultura (castellano)](https://cultura.cbgrupbarna.info/es/)
+- [Barna Cultura (pàgina oficial, CA/ES)](https://cbgrupbarna.com/barna-cultura/)
 - [CB Grup Barna](https://cbgrupbarna.com/)
 - [Partners del club](https://cbgrupbarna.com/patrocinadors/)
 

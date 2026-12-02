@@ -80,3 +80,9 @@ h3.name{font-weight:700;font-size:17px;line-height:1.25;margin:0;font-family:Mon
 .so .when b{display:block;font:24px/1 'Bebas Neue',sans-serif;color:var(--black);text-transform:none;letter-spacing:0;margin-top:2px}
 .prize{background:var(--black);color:#fff;font-weight:700;font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap}
 @media(max-width:700px){.ag{grid-template-columns:64px 1fr auto}.ag .agc{grid-column:2}.ag .agb{grid-column:3}.so{grid-template-columns:1fr auto}.so .agt{grid-column:1/-1;grid-row:2}}
+.search{margin:0 0 14px}
+.search input{width:100%;font:500 17px Montserrat,sans-serif;padding:14px 18px 14px 46px;border:2px solid var(--black);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230A0A0C' stroke-width='2.2'%3E%3Ccircle cx='8.5' cy='8.5' r='6.5'/%3E%3Cpath d='m13.5 13.5 5 5'/%3E%3C/svg%3E") no-repeat 16px center;color:var(--black)}
+.search input:focus{outline:3px solid var(--red);outline-offset:2px}
+.qinfo{margin:8px 2px 0;font-size:14px;color:var(--grey);min-height:1em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card[hidden],.ag[hidden],.so[hidden],section[hidden],div[hidden]{display:none!important}

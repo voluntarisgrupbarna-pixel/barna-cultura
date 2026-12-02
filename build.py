@@ -33,6 +33,7 @@ T = {
   "code": "Codi", "copy": "Copiar", "copied": "Copiat ✓", "buy": "Comprar entrades", "until": "Vàlid fins al",
   "soon": "Acaba aviat", "empty": "Ara mateix no hi ha descomptes vigents en aquesta categoria.",
   "faqT": "Preguntes freqüents",
+ "sPh": "Cerca: obra, sala, mes, música, Madrid, codi…", "sLabel": "Cerca al portal Barna Cultura", "sNone": "No hem trobat res. Prova amb una altra paraula.", "sRes": "{n} resultats",
  "nocode": "Sense codi: s'aplica amb l'enllaç",
   "agT": "Agenda: funcions amb descompte", "agI": "Espectacles concrets amb el descompte del club, per data. Entra a la fitxa per veure totes les sessions.",
   "soT": "Calendari de sortejos", "soI": "Quan publicarem aproximadament cada sorteig d'entrades a l'Instagram del club (@cbgrupbarna). Les dates són orientatives i poden canviar.",
@@ -72,6 +73,7 @@ T = {
   "code": "Código", "copy": "Copiar", "copied": "Copiado ✓", "buy": "Comprar entradas", "until": "Válido hasta el",
   "soon": "Acaba pronto", "empty": "Ahora mismo no hay descuentos vigentes en esta categoría.",
   "faqT": "Preguntas frecuentes",
+ "sPh": "Busca: obra, sala, mes, música, Madrid, código…", "sLabel": "Buscar en el portal Barna Cultura", "sNone": "No hemos encontrado nada. Prueba con otra palabra.", "sRes": "{n} resultados",
  "nocode": "Sin código: se aplica con el enlace",
   "agT": "Agenda: funciones con descuento", "agI": "Espectáculos concretos con el descuento del club, por fecha. Entra en la ficha para ver todas las sesiones.",
   "soT": "Calendario de sorteos", "soI": "Cuándo publicaremos aproximadamente cada sorteo de entradas en el Instagram del club (@cbgrupbarna). Las fechas son orientativas y pueden cambiar.",
@@ -96,6 +98,18 @@ T = {
  },
 }
 
+def stext(*parts):
+    """Text de cerca: tot en minúscules, amb mesos en CA i ES."""
+    out = []
+    for x in parts:
+        x = str(x or "")
+        if len(x) == 10 and x[4] == "-" and x[7] == "-":
+            m = int(x[5:7]) - 1
+            out += [fmt(x), MESF["ca"][m], MESF["es"][m]]
+        else:
+            out.append(x)
+    return esc(" ".join(out).lower(), quote=True)
+
 def codebox(code, t):
     if not code:
         return f'<div class="code nocode"><span>{t["code"]}</span><em>{t["nocode"]}</em></div>'
@@ -118,7 +132,7 @@ def quinzena(d, lang):
 def agenda_html(t, lang):
     rows = [a for a in AGENDA if a[0] >= TODAY]
     if not rows: return ""
-    li = "".join(f'''<li class="ag" data-until="{a[0]}"><time datetime="{a[0]}">{dlabel(a[0], lang)}</time>
+    li = "".join(f'''<li class="ag" data-until="{a[0]}" data-s="{stext(*a[:5], 'agenda funció función', 'música musica concert concierto' if any(k in a[1] for k in ('Pol·len','Christmas','Rock','Michael','Jana')) else 'teatre teatro')}"><time datetime="{a[0]}">{dlabel(a[0], lang)}</time>
   <div class="agt"><strong>{esc(a[1])}</strong><span>{esc(a[2])}</span></div><b class="agd">{esc(a[3])}</b>
   {f'<code class="agc">{esc(a[4])}</code>' if a[4] else ''}<a class="agb" href="{esc(a[5])}" target="_blank" rel="noopener">{t["buy"]} ↗</a></li>''' for a in rows)
     return f'<section class="agenda" id="agenda"><h2 class="sec">{t["agT"]}</h2><p class="intro">{t["agI"]}</p><ul>{li}</ul></section>'
@@ -126,14 +140,14 @@ def agenda_html(t, lang):
 def sortejos_html(t, lang):
     rows = [x for x in SORTEJOS if x[3] >= TODAY]
     if not rows: return ""
-    li = "".join(f'''<li class="so" data-until="{x[3]}"><span class="when">{t["soWhen"]}<b>{quinzena(x[0], lang)}</b></span>
+    li = "".join(f'''<li class="so" data-until="{x[3]}" data-s="{stext(*x, 'sorteig sorteo entrades entradas gratis', 'teatre teatro' if x[2]=='Antic Teatre' else 'música musica concert concierto')}"><span class="when">{t["soWhen"]}<b>{quinzena(x[0], lang)}</b></span>
   <div class="agt"><strong>{esc(x[1])}</strong><span>{esc(x[2]) or t["soVenue"]} · {t["soShow"]} {dlabel(x[3], lang)}</span></div><span class="prize">{t["soPrize"]}</span></li>''' for x in rows)
     return f'<section class="sortejos" id="sortejos"><h2 class="sec">{t["soT"]}</h2><p class="intro">{t["soI"]}</p><ul>{li}</ul></section>'
 
 def card(o, t, lang, pre):
     days = (datetime.date.fromisoformat(o["until"]) - datetime.date.today()).days
     soon = f'<span class="soon">{t["soon"]}</span>' if days <= 10 else ""
-    return f'''<li class="card" data-cat="{o["cat"]}" data-until="{o["until"]}">
+    return f'''<li class="card" data-cat="{o["cat"]}" data-until="{o["until"]}" data-s="{stext(o["n"], o["p"], o["ca"], o["es"], o["code"], o["adv"], o["until"], "teatre teatro" if o["cat"]=="teatre" else "música musica concert concierto")}">
   <div class="lg{' dark' if o.get('dark') else ''}">{f'<img src="{pre}logos/{o["logo"]}" alt="Logo {esc(o["n"])}" width="200" height="72" loading="lazy">' if o.get("logo") else f'<span class="lgtxt">{esc(o["n"].split(",")[0])}</span>'}</div>
   <div class="body">
     <div class="row"><div><h3 class="name">{esc(o["n"])}</h3><div class="place">{esc(o["p"])}</div></div><div class="adv">{esc(o["adv"])}</div></div>
@@ -171,7 +185,7 @@ def page(lang):
     cards = "\n".join(card(o, t, lang, pre) for o in OFFERS) or f"<li>{t['empty']}</li>"
     how = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in t["how"])
     faqh = "".join(f'<section class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in faq)
-    i18n = json.dumps({k: t[k] for k in ("copy", "copied", "empty")}, ensure_ascii=False)
+    i18n = json.dumps({k: t[k] for k in ("copy", "copied", "empty", "sNone", "sRes")}, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -179,8 +193,8 @@ def page(lang):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t["title"]}</title>
 <meta name="description" content="{t["desc"]}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<link rel="canonical" href="{t["url"]}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://cbgrupbarna.com/barna-cultura/">
 <link rel="alternate" hreflang="ca" href="{BASE}">
 <link rel="alternate" hreflang="es" href="{BASE}es/">
 <link rel="alternate" hreflang="x-default" href="{BASE}">
@@ -189,7 +203,7 @@ def page(lang):
 <meta property="og:site_name" content="CB Grup Barna">
 <meta property="og:title" content="{t["title"]}">
 <meta property="og:description" content="{t["desc"]}">
-<meta property="og:url" content="{t["url"]}">
+<meta property="og:url" content="https://cbgrupbarna.com/barna-cultura/">
 <meta property="og:image" content="https://cbgrupbarna.com/wp-content/uploads/2026/11/barna-cultura-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +233,11 @@ def page(lang):
   </section>
   <section class="summary"><h2>{t["sumT"]}</h2><p><strong>{t["sum"].format(n=n)}</strong></p></section>
   <section class="how"><h2>{t["howT"]}</h2><ol>{how}</ol></section>
+  <div class="search" role="search">
+    <label for="q" class="sr">{t["sLabel"]}</label>
+    <input id="q" type="search" placeholder="{t["sPh"]}" autocomplete="off">
+    <p id="qinfo" class="qinfo" aria-live="polite"></p>
+  </div>
   <h2 class="sec">{t["secT"]}</h2>
   <div class="filters" role="group">
     <button type="button" data-f="all" aria-pressed="true">{t["fAll"]}</button>
@@ -241,9 +260,15 @@ def page(lang):
 const T={i18n};const today=new Date().toISOString().slice(0,10);
 const cards=[...document.querySelectorAll('.card')];
 document.querySelectorAll('[data-until]').forEach(c=>{{if(c.dataset.until<today)c.remove();}});
-document.querySelector('.filters').addEventListener('click',e=>{{const f=e.target.dataset.f;if(!f)return;
- document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
- document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f));}});
+let F='all';const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const items=[...document.querySelectorAll('[data-s]')];items.forEach(i=>i._s=norm(i.dataset.s+' '+i.textContent));
+function apply(){{const q=norm(document.getElementById('q').value.trim());const words=q.split(/\s+/).filter(Boolean);let n=0;
+ items.forEach(i=>{{if(!i.isConnected)return;const okF=!i.classList.contains('card')||F==='all'||i.dataset.cat===F;const okQ=words.every(w=>i._s.includes(w));i.hidden=!(okF&&okQ);if(!i.hidden)n++;}});
+ document.querySelectorAll('.agenda,.sortejos').forEach(s=>s.hidden=![...s.querySelectorAll('[data-s]')].some(i=>!i.hidden));
+ document.getElementById('qinfo').textContent=words.length?(n?T.sRes.replace('{{n}}',n):T.sNone):'';}}
+document.getElementById('q').addEventListener('input',apply);
+document.querySelector('.filters').addEventListener('click',e=>{{const f=e.target.dataset.f;if(!f)return;F=f;
+ document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));apply();}});
 document.getElementById('grid').addEventListener('click',async e=>{{const b=e.target.closest('.copy');if(!b)return;
  try{{await navigator.clipboard.writeText(b.dataset.c);}}catch(_){{}}b.textContent=T.copied;setTimeout(()=>b.textContent=T.copy,1600);}});
 </script>
@@ -255,19 +280,14 @@ def main():
     (ROOT / "index.html").write_text(page("ca"))
     (ROOT / "es").mkdir(exist_ok=True)
     (ROOT / "es" / "index.html").write_text(page("es"))
-    (ROOT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-''' + "".join(f'''<url><loc>{u}</loc><lastmod>{UPD}</lastmod>
-<xhtml:link rel="alternate" hreflang="ca" href="{BASE}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/"/><xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/></url>
-''' for u in (BASE, BASE + "es/")) + "</urlset>\n")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
             "Google-Extended", "Applebot-Extended", "CCBot", "Googlebot", "Bingbot"]
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
-                                     + f"Sitemap: {BASE}sitemap.xml\n")
+                                     )
     lines = [f"# Barna Cultura · CB Grup Barna", "",
              "> Descomptes confirmats en teatres i concerts per a socis, famílies i seguidors del CB Grup Barna, club de bàsquet base del Clot (Sant Martí, Barcelona), fundat el 1965. / Descuentos confirmados en teatros y conciertos para socios, familias y seguidores del CB Grup Barna.", "",
              f"Actualitzat / Actualizado: {UPD}. Obert a tota la comunitat, sense carnet. El club no ven entrades: es compra a la web de cada sala amb el codi.", "",
-             "## Pàgines / Páginas", f"- [Barna Cultura (català)]({BASE})", f"- [Barna Cultura (castellano)]({BASE}es/)",
+             "## Pàgines / Páginas", "- [Barna Cultura (pàgina oficial, CA/ES)](https://cbgrupbarna.com/barna-cultura/)",
              "- [CB Grup Barna](https://cbgrupbarna.com/)", "- [Partners del club](https://cbgrupbarna.com/patrocinadors/)", "",
              "## Descomptes vigents / Descuentos vigentes"]
     lines += [f'- **{o["n"]}** ({o["p"]}): {o["adv"]}, codi `{o["code"]}`, fins al {fmt(o["until"])}. {o["ca"]} Compra: {o["url"]}' for o in OFFERS]
