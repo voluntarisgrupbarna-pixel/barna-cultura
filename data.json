@@ -1,6 +1,6 @@
 {
- "actualitzat": "2026-11-26",
- "nota": "Només descomptes CONFIRMATS. Sense sortejos. Per afegir-ne: edita aquest fitxer i executa python3 build.py",
+ "actualitzat": "2026-12-02",
+ "nota": "Font: planificador d'espectacles (02/12/2026). Només descomptes CONFIRMATS (Listo). Sortejos: només calendari aproximat de publicació. Edita i executa python3 build.py",
  "ofertes": [
   {
    "n": "Teatre Texas",
@@ -81,19 +81,6 @@
    "dark": false
   },
   {
-   "n": "La Bona Party · Banda Neon",
-   "p": "Razzmatazz 1 · Barcelona",
-   "cat": "musica",
-   "logo": "la-bona-party.svg",
-   "code": "BANDANEON2027",
-   "adv": "-50%",
-   "until": "2026-12-05",
-   "url": "https://www.niutik.com/events/vyqvg-banda-neon-sala-razzmatazz-1-dec-5-2026-sala-razzmatazz-1-barcelona-tickets",
-   "ca": "50 % al concert de Banda Neon, 5 de desembre de 2026 a les 21:00. Places limitades.",
-   "es": "50 % en el concierto de Banda Neon, 5 de diciembre de 2026 a las 21:00. Plazas limitadas.",
-   "dark": false
-  },
-  {
    "n": "Montebello · Al·lèrgiques al Pol·len",
    "p": "Razzmatazz 1 · Barcelona",
    "cat": "musica",
@@ -118,6 +105,202 @@
    "ca": "15 % a tota la programació, fins a 20 localitats per sessió. Només a la web del teatre.",
    "es": "15 % en toda la programación, hasta 20 localidades por sesión. Solo en la web del teatro.",
    "dark": false
+  },
+  {
+   "n": "Drácula, una comedia terrorífica",
+   "p": "Rooftop Lírico · Madrid",
+   "cat": "teatre",
+   "logo": "",
+   "code": "",
+   "adv": "-15%",
+   "until": "2027-06-30",
+   "url": "https://tickets.oneboxtds.com/terrazalirico/events/56229",
+   "ca": "15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. El descompte s'aplica amb l'enllaç de la productora.",
+   "es": "15 % para familias en las funciones de sábado por la tarde y domingo, desde el fin de semana del 12 de diciembre. El descuento se aplica con el enlace de la productora."
   }
+ ],
+ "agenda": [
+  [
+   "2026-12-03",
+   "Grosso modo",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/andres-fajngold-grosso-modo/"
+  ],
+  [
+   "2026-12-08",
+   "Una història certa sobre la mentida",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/una-historia-certa-sobre-la-mentida/"
+  ],
+  [
+   "2026-12-10",
+   "No ho hauria de fer",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/no-ho-hauria-de-fer/"
+  ],
+  [
+   "2026-12-12",
+   "Acorar",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/acorar/"
+  ],
+  [
+   "2026-12-12",
+   "Drácula, una comedia terrorífica",
+   "Rooftop Lírico · Madrid",
+   "-15%",
+   "",
+   "https://tickets.oneboxtds.com/terrazalirico/events/56229"
+  ],
+  [
+   "2026-12-13",
+   "Rita",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/rita/"
+  ],
+  [
+   "2026-12-16",
+   "L'estiueig",
+   "Teatre Texas",
+   "-25%",
+   "CBGRUPBARNA25",
+   "https://espaitexas.cat/espectacle/lestiueig/"
+  ],
+  [
+   "2026-12-20",
+   "Quería ser maricón pero nací sudaca",
+   "Àtic 22 · Tantarantana",
+   "14 €",
+   "CBARNA",
+   "https://tantarantana.com/production/queria-ser-maricon-pero-naci-sudaca-teatre-temporada-26-27/"
+  ],
+  [
+   "2026-12-28",
+   "Soulful Christmas",
+   "Teatre Poliorama",
+   "-10%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/soulful-christmas?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-01-12",
+   "Un tal Quixot",
+   "Teatre Poliorama",
+   "-20%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/un-tal-quixot?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-01-29",
+   "Les dones Piñeiro",
+   "Teatre Poliorama",
+   "-20%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/les-dones-pineiro?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-02-08",
+   "Cyrano",
+   "Teatre Poliorama",
+   "-20%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/cyrano?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-02-13",
+   "Al·lèrgiques al Pol·len",
+   "Razzmatazz · Barcelona",
+   "-15%",
+   "BARNA15",
+   "https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca"
+  ],
+  [
+   "2027-02-21",
+   "Màgic Pablo: El Gran Repte",
+   "Teatre Poliorama",
+   "-20%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/magic-pablo-el-gran-repte?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-02-28",
+   "I Love Rock and Roll",
+   "Teatre Poliorama",
+   "-15%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/i-love-rock-and-roll---rock-en-familia?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-03-02",
+   "Jana, el musical",
+   "Teatre Poliorama",
+   "-15%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/jana-el-musical?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-04-04",
+   "Amazing Michael",
+   "Teatre Poliorama",
+   "-15%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/amazing-michael?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ],
+  [
+   "2027-04-22",
+   "Dakota",
+   "Teatre Poliorama",
+   "-20%",
+   "CBGRUPBARNA",
+   "https://teatrepoliorama.koobin.com/ca/dakota?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg"
+  ]
+ ],
+ "sortejos": [
+  [
+   "2027-01-14",
+   "Cavitat f.",
+   "Antic Teatre",
+   "2027-01-23"
+  ],
+  [
+   "2027-01-26",
+   "Macaco",
+   "Sala Apolo",
+   "2027-02-13"
+  ],
+  [
+   "2027-02-01",
+   "Al·lèrgiques al Pol·len",
+   "Razzmatazz",
+   "2027-02-13"
+  ],
+  [
+   "2027-03-22",
+   "Mr. Kilombo",
+   "La Nau",
+   "2027-04-09"
+  ],
+  [
+   "2027-04-01",
+   "Balkan Paradise Orchestra",
+   "Razzmatazz 2",
+   "2027-04-14"
+  ],
+  [
+   "2027-04-12",
+   "Carmen y María",
+   "",
+   "2027-04-24"
+  ]
  ]
 }

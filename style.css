@@ -63,3 +63,20 @@ h3.name{font-weight:700;font-size:17px;line-height:1.25;margin:0;font-family:Mon
 .qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
 .qa h3{margin:0 0 6px;font-size:17px}
 .qa p{margin:0}
+.lgtxt{font:28px/1 'Bebas Neue',sans-serif;text-align:center}
+.code.nocode em{font-style:normal;font-size:14px;font-weight:500}
+.intro{margin:-4px 0 16px;color:var(--grey)}
+.agenda,.sortejos{margin:0 0 48px}
+.agenda ul,.sortejos ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ag,.so{display:grid;grid-template-columns:88px 1fr auto auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.ag:first-child,.so:first-child{border-top:0}
+.ag time{font:26px/1 'Bebas Neue',sans-serif;color:var(--red)}
+.agt{display:flex;flex-direction:column}.agt span{font-size:13px;color:var(--grey)}
+.agd{font:24px/1 'Bebas Neue',sans-serif}
+.agc{font:600 13px ui-monospace,Menlo,monospace;background:var(--bg);border:1px dashed var(--black);border-radius:6px;padding:4px 6px}
+.agb{font-weight:700;font-size:14px;color:var(--red);text-decoration:none;white-space:nowrap}
+.so{grid-template-columns:170px 1fr auto}
+.so .when{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em}
+.so .when b{display:block;font:24px/1 'Bebas Neue',sans-serif;color:var(--black);text-transform:none;letter-spacing:0;margin-top:2px}
+.prize{background:var(--black);color:#fff;font-weight:700;font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:700px){.ag{grid-template-columns:64px 1fr auto}.ag .agc{grid-column:2}.ag .agb{grid-column:3}.so{grid-template-columns:1fr auto}.so .agt{grid-column:1/-1;grid-row:2}}

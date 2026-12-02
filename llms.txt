@@ -2,7 +2,7 @@
 
 > Descomptes confirmats en teatres i concerts per a socis, famílies i seguidors del CB Grup Barna, club de bàsquet base del Clot (Sant Martí, Barcelona), fundat el 1965. / Descuentos confirmados en teatros y conciertos para socios, familias y seguidores del CB Grup Barna.
 
-Actualitzat / Actualizado: 2026-11-26. Obert a tota la comunitat, sense carnet. El club no ven entrades: es compra a la web de cada sala amb el codi.
+Actualitzat / Actualizado: 2026-12-02. Obert a tota la comunitat, sense carnet. El club no ven entrades: es compra a la web de cada sala amb el codi.
 
 ## Pàgines / Páginas
 - [Barna Cultura (català)](https://cultura.cbgrupbarna.info/)
@@ -11,15 +11,43 @@ Actualitzat / Actualizado: 2026-11-26. Obert a tota la comunitat, sense carnet. 
 - [Partners del club](https://cbgrupbarna.com/patrocinadors/)
 
 ## Descomptes vigents / Descuentos vigentes
-- **La Bona Party · Banda Neon** (Razzmatazz 1 · Barcelona): -50%, codi `BANDANEON2027`, fins al 05/12/2026. 50 % al concert de Banda Neon, 5 de desembre de 2026 a les 21:00. Places limitades. Compra: https://www.niutik.com/events/vyqvg-banda-neon-sala-razzmatazz-1-dec-5-2026-sala-razzmatazz-1-barcelona-tickets
 - **Teatre Borràs · Balañá en Viu** (Barcelona): -25%, codi `ENTITA25CE`, fins al 06/12/2026. 25 % a «Les coses excepcionals». Compra: https://www.balanaenviu.com/espectaculo/lescosesexcepcionals
 - **Palau de la Música Catalana** (Barcelona): -20%, codi `CBGBarna`, fins al 10/01/2027. 20 % al cicle Nadal al Palau (6 des. – 10 gen.): El Trencanous, Concert d'Any Nou, Les quatre estacions, El Messies i més. El descompte ja s'aplica amb l'enllaç. Compra: https://entrades.palaumusica.cat/list/partnerAdvantage?code=CBGBarna
 - **Montebello · Al·lèrgiques al Pol·len** (Razzmatazz 1 · Barcelona): -15%, codi `BARNA15`, fins al 13/02/2027. 15 % al concert d'Al·lèrgiques al Pol·len, 13 de febrer de 2027 (portes a les 20:00). 50 entrades amb descompte. Compra: https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca
 - **Teatre Poliorama** (Barcelona): -20%, codi `CBGRUPBARNA`, fins al 16/05/2027. 10 %, 15 % o 20 % segons l'obra. Fins a 9 entrades per compra en línia. Grups de 10 o més: Top Grups. Compra: https://teatrepoliorama.koobin.com/
 - **Tantarantana** (Barcelona): 14 €, codi `CBARNA`, fins al 29/06/2027. Entrada a 14 €, despeses incloses, tota la temporada 2026-27. El Festival RBLS i funcions amb tarifa especial poden tenir un altre preu. Compra: https://tantarantana.com/programacio/
+- **Drácula, una comedia terrorífica** (Rooftop Lírico · Madrid): -15%, codi ``, fins al 30/06/2027. 15 % per a famílies a les funcions de dissabte a la tarda i diumenge, des del cap de setmana del 12 de desembre. El descompte s'aplica amb l'enllaç de la productora. Compra: https://tickets.oneboxtds.com/terrazalirico/events/56229
 - **Teatre Texas** (Barcelona): -25%, codi `CBGRUPBARNA25`, fins al 17/07/2027. 25 % en tots els espectacles de teatre. Grups que hi van el mateix dia: 30 %, a taquilla. Compra: https://espaitexas.cat/teatre/
 - **Antic Teatre** (Barcelona): 12 €, codi `TERRITORI12`, fins al 31/07/2027. Entrada a 12 € a tota la programació, comprant a la web del teatre. Compra: https://www.anticteatre.com/
 - **Teatro Infanta Isabel** (Madrid): -15%, codi `CBGRUPBARNA`, fins al 31/07/2027. 15 % a tota la programació, fins a 20 localitats per sessió. Només a la web del teatre. Compra: https://www.teatroinfantaisabel.es/espectaculos/
+
+## Agenda de funcions amb descompte
+- 03/12/2026 · Grosso modo (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/andres-fajngold-grosso-modo/
+- 08/12/2026 · Una història certa sobre la mentida (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/una-historia-certa-sobre-la-mentida/
+- 10/12/2026 · No ho hauria de fer (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/no-ho-hauria-de-fer/
+- 12/12/2026 · Acorar (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/acorar/
+- 12/12/2026 · Drácula, una comedia terrorífica (Rooftop Lírico · Madrid): -15%. https://tickets.oneboxtds.com/terrazalirico/events/56229
+- 13/12/2026 · Rita (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/rita/
+- 16/12/2026 · L'estiueig (Teatre Texas): -25%, codi `CBGRUPBARNA25`. https://espaitexas.cat/espectacle/lestiueig/
+- 20/12/2026 · Quería ser maricón pero nací sudaca (Àtic 22 · Tantarantana): 14 €, codi `CBARNA`. https://tantarantana.com/production/queria-ser-maricon-pero-naci-sudaca-teatre-temporada-26-27/
+- 28/12/2026 · Soulful Christmas (Teatre Poliorama): -10%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/soulful-christmas?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 12/01/2027 · Un tal Quixot (Teatre Poliorama): -20%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/un-tal-quixot?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 29/01/2027 · Les dones Piñeiro (Teatre Poliorama): -20%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/les-dones-pineiro?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 08/02/2027 · Cyrano (Teatre Poliorama): -20%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/cyrano?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 13/02/2027 · Al·lèrgiques al Pol·len (Razzmatazz · Barcelona): -15%, codi `BARNA15`. https://dice.fm/event/bb268v-allrgiques-al-pollen-13th-feb-razzmatazz-barcelona-tickets?lng=ca
+- 21/02/2027 · Màgic Pablo: El Gran Repte (Teatre Poliorama): -20%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/magic-pablo-el-gran-repte?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 28/02/2027 · I Love Rock and Roll (Teatre Poliorama): -15%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/i-love-rock-and-roll---rock-en-familia?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 02/03/2027 · Jana, el musical (Teatre Poliorama): -15%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/jana-el-musical?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 04/04/2027 · Amazing Michael (Teatre Poliorama): -15%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/amazing-michael?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+- 22/04/2027 · Dakota (Teatre Poliorama): -20%, codi `CBGRUPBARNA`. https://teatrepoliorama.koobin.com/ca/dakota?referer=YGdgYHBicHxzUXd5cGVhZmZrcFRnc393ZmtxVCAg
+
+## Calendari aproximat de sortejos (Instagram @cbgrupbarna, 2 entrades dobles)
+- Publicació aprox. 14/01/2027 · Cavitat f. (Antic Teatre), funció 23/01/2027
+- Publicació aprox. 26/01/2027 · Macaco (Sala Apolo), funció 13/02/2027
+- Publicació aprox. 01/02/2027 · Al·lèrgiques al Pol·len (Razzmatazz), funció 13/02/2027
+- Publicació aprox. 22/03/2027 · Mr. Kilombo (La Nau), funció 09/04/2027
+- Publicació aprox. 01/04/2027 · Balkan Paradise Orchestra (Razzmatazz 2), funció 14/04/2027
+- Publicació aprox. 12/04/2027 · Carmen y María, funció 24/04/2027
 
 ## Contacte
 - voluntaris@cbgrupbarna.info

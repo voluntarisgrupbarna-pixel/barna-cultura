@@ -9,6 +9,8 @@ BASE = "https://cultura.cbgrupbarna.info/"
 D = json.loads((ROOT / "data.json").read_text())
 UPD = D["actualitzat"]
 TODAY = datetime.date.today().isoformat()
+AGENDA = sorted(D.get("agenda", []))
+SORTEJOS = sorted(D.get("sortejos", []))
 OFFERS = sorted([o for o in D["ofertes"] if o["until"] >= TODAY], key=lambda o: o["until"])
 esc = html.escape
 fmt = lambda d: "/".join(reversed(d.split("-")))
@@ -31,6 +33,10 @@ T = {
   "code": "Codi", "copy": "Copiar", "copied": "Copiat ✓", "buy": "Comprar entrades", "until": "Vàlid fins al",
   "soon": "Acaba aviat", "empty": "Ara mateix no hi ha descomptes vigents en aquesta categoria.",
   "faqT": "Preguntes freqüents",
+ "nocode": "Sense codi: s'aplica amb l'enllaç",
+  "agT": "Agenda: funcions amb descompte", "agI": "Espectacles concrets amb el descompte del club, per data. Entra a la fitxa per veure totes les sessions.",
+  "soT": "Calendari de sortejos", "soI": "Quan publicarem aproximadament cada sorteig d'entrades a l'Instagram del club (@cbgrupbarna). Les dates són orientatives i poden canviar.",
+  "soWhen": "Publicació aprox. ", "soShow": "funció el", "soVenue": "Sala per confirmar", "soPrize": "2 entrades dobles",
   "faq": [
    ("Quins descomptes de teatre i concerts té el CB Grup Barna?",
     "El CB Grup Barna té {n} descomptes confirmats: {names}. Van del 15 % al 50 % o a preu fix (12 € a l'Antic Teatre, 14 € al Tantarantana). Cada sala aplica el codi del club a la seva web oficial."),
@@ -40,6 +46,8 @@ T = {
     "Entra a la web oficial del teatre o sala amb el botó «Comprar entrades», tria la funció i escriu el codi del Barna al camp de codi promocional abans de pagar. Al Palau de la Música el descompte ja s'aplica amb l'enllaç. Alguns teatres també l'accepten a taquilla."),
    ("El club ven les entrades o cobra alguna comissió?",
     "No. El CB Grup Barna no ven entrades ni cobra res: la compra es fa directament a cada teatre o sala, i el descompte és un acord de col·laboració entre el club i l'equipament cultural. Les condicions (dates, places, límits) les fixa cada sala."),
+   ("Quan es publiquen els sortejos d'entrades del CB Grup Barna?",
+    "Els sortejos d'entrades es publiquen a l'Instagram del club, @cbgrupbarna. En aquesta pàgina hi ha el calendari aproximat: cada sorteig sol obrir-se unes dues setmanes abans de la funció i reparteix dues entrades dobles. Les bases i la data exacta es publiquen el dia que s'obre."),
    ("El codi no funciona, què faig?",
     "Comprova que l'espectacle i la data entren a la promoció i que el codi està escrit exactament igual, amb majúscules. Algunes ofertes tenen places limitades. Si tot i així falla, escriu a voluntaris@cbgrupbarna.info i el club ho consultarà amb la sala."),
   ],
@@ -64,6 +72,10 @@ T = {
   "code": "Código", "copy": "Copiar", "copied": "Copiado ✓", "buy": "Comprar entradas", "until": "Válido hasta el",
   "soon": "Acaba pronto", "empty": "Ahora mismo no hay descuentos vigentes en esta categoría.",
   "faqT": "Preguntas frecuentes",
+ "nocode": "Sin código: se aplica con el enlace",
+  "agT": "Agenda: funciones con descuento", "agI": "Espectáculos concretos con el descuento del club, por fecha. Entra en la ficha para ver todas las sesiones.",
+  "soT": "Calendario de sorteos", "soI": "Cuándo publicaremos aproximadamente cada sorteo de entradas en el Instagram del club (@cbgrupbarna). Las fechas son orientativas y pueden cambiar.",
+  "soWhen": "Publicación aprox. ", "soShow": "función el", "soVenue": "Sala por confirmar", "soPrize": "2 entradas dobles",
   "faq": [
    ("¿Qué descuentos de teatro y conciertos tiene el CB Grup Barna?",
     "El CB Grup Barna tiene {n} descuentos confirmados: {names}. Van del 15 % al 50 % o a precio fijo (12 € en el Antic Teatre, 14 € en el Tantarantana). Cada sala aplica el código del club en su web oficial."),
@@ -73,6 +85,8 @@ T = {
     "Entra en la web oficial del teatro o sala con el botón «Comprar entradas», elige la función y escribe el código del Barna en el campo de código promocional antes de pagar. En el Palau de la Música el descuento ya se aplica con el enlace. Algunos teatros también lo aceptan en taquilla."),
    ("¿El club vende las entradas o cobra alguna comisión?",
     "No. El CB Grup Barna no vende entradas ni cobra nada: la compra se hace directamente en cada teatro o sala, y el descuento es un acuerdo de colaboración entre el club y el equipamiento cultural. Las condiciones (fechas, plazas, límites) las fija cada sala."),
+   ("¿Cuándo se publican los sorteos de entradas del CB Grup Barna?",
+    "Los sorteos de entradas se publican en el Instagram del club, @cbgrupbarna. En esta página está el calendario aproximado: cada sorteo suele abrirse unas dos semanas antes de la función y reparte dos entradas dobles. Las bases y la fecha exacta se publican el día que se abre."),
    ("El código no funciona, ¿qué hago?",
     "Comprueba que el espectáculo y la fecha entran en la promoción y que el código está escrito exactamente igual, con mayúsculas. Algunas ofertas tienen plazas limitadas. Si aun así falla, escribe a voluntaris@cbgrupbarna.info y el club lo consultará con la sala."),
   ],
@@ -82,15 +96,49 @@ T = {
  },
 }
 
+def codebox(code, t):
+    if not code:
+        return f'<div class="code nocode"><span>{t["code"]}</span><em>{t["nocode"]}</em></div>'
+    return f'<div class="code"><span>{t["code"]}</span><code>{esc(code)}</code><button class="copy" type="button" data-c="{esc(code)}">{t["copy"]}</button></div>'
+
+MES = {"ca": "gen. febr. març abr. maig juny jul. ag. set. oct. nov. des.".split(),
+       "es": "ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic.".split()}
+def dlabel(d, lang):
+    y, m, dd = d.split("-"); return f"{int(dd)} {MES[lang][int(m)-1]}"
+MESF = {"ca": "gener febrer març abril maig juny juliol agost setembre octubre novembre desembre".split(),
+        "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()}
+def quinzena(d, lang):
+    y, m, dd = d.split("-"); mes = MESF[lang][int(m)-1]
+    if lang == "ca":
+        part = "principis de" if int(dd) <= 10 else ("mitjans de" if int(dd) <= 20 else "finals de")
+        return f"{part} {mes}" if mes[0] not in "aeiou" else f"{part.replace(' de','')} d'{mes}"
+    part = "principios de" if int(dd) <= 10 else ("mediados de" if int(dd) <= 20 else "finales de")
+    return f"{part} {mes}"
+
+def agenda_html(t, lang):
+    rows = [a for a in AGENDA if a[0] >= TODAY]
+    if not rows: return ""
+    li = "".join(f'''<li class="ag" data-until="{a[0]}"><time datetime="{a[0]}">{dlabel(a[0], lang)}</time>
+  <div class="agt"><strong>{esc(a[1])}</strong><span>{esc(a[2])}</span></div><b class="agd">{esc(a[3])}</b>
+  {f'<code class="agc">{esc(a[4])}</code>' if a[4] else ''}<a class="agb" href="{esc(a[5])}" target="_blank" rel="noopener">{t["buy"]} ↗</a></li>''' for a in rows)
+    return f'<section class="agenda" id="agenda"><h2 class="sec">{t["agT"]}</h2><p class="intro">{t["agI"]}</p><ul>{li}</ul></section>'
+
+def sortejos_html(t, lang):
+    rows = [x for x in SORTEJOS if x[3] >= TODAY]
+    if not rows: return ""
+    li = "".join(f'''<li class="so" data-until="{x[3]}"><span class="when">{t["soWhen"]}<b>{quinzena(x[0], lang)}</b></span>
+  <div class="agt"><strong>{esc(x[1])}</strong><span>{esc(x[2]) or t["soVenue"]} · {t["soShow"]} {dlabel(x[3], lang)}</span></div><span class="prize">{t["soPrize"]}</span></li>''' for x in rows)
+    return f'<section class="sortejos" id="sortejos"><h2 class="sec">{t["soT"]}</h2><p class="intro">{t["soI"]}</p><ul>{li}</ul></section>'
+
 def card(o, t, lang, pre):
     days = (datetime.date.fromisoformat(o["until"]) - datetime.date.today()).days
     soon = f'<span class="soon">{t["soon"]}</span>' if days <= 10 else ""
     return f'''<li class="card" data-cat="{o["cat"]}" data-until="{o["until"]}">
-  <div class="lg{' dark' if o.get('dark') else ''}"><img src="{pre}logos/{o["logo"]}" alt="Logo {esc(o["n"])}" width="200" height="72" loading="lazy"></div>
+  <div class="lg{' dark' if o.get('dark') else ''}">{f'<img src="{pre}logos/{o["logo"]}" alt="Logo {esc(o["n"])}" width="200" height="72" loading="lazy">' if o.get("logo") else f'<span class="lgtxt">{esc(o["n"].split(",")[0])}</span>'}</div>
   <div class="body">
     <div class="row"><div><h3 class="name">{esc(o["n"])}</h3><div class="place">{esc(o["p"])}</div></div><div class="adv">{esc(o["adv"])}</div></div>
     <p class="desc">{esc(o[lang])}</p>
-    <div class="code"><span>{t["code"]}</span><code>{esc(o["code"])}</code><button class="copy" type="button" data-c="{esc(o["code"])}">{t["copy"]}</button></div>
+    {codebox(o["code"], t)}
     <div class="until">{t["until"]} <time datetime="{o["until"]}">{fmt(o["until"])}</time>{soon}</div>
     <a class="btn" href="{esc(o["url"])}" target="_blank" rel="noopener">{t["buy"]} ↗</a>
   </div></li>'''
@@ -180,6 +228,8 @@ def page(lang):
   <ul class="grid" id="grid">
 {cards}
   </ul>
+  {agenda_html(t, lang)}
+  {sortejos_html(t, lang)}
   <section class="faq"><h2 class="sec">{t["faqT"]}</h2>{faqh}</section>
   </main>
   <footer>
@@ -190,7 +240,7 @@ def page(lang):
 <script>
 const T={i18n};const today=new Date().toISOString().slice(0,10);
 const cards=[...document.querySelectorAll('.card')];
-cards.forEach(c=>{{if(c.dataset.until<today)c.remove();}});
+document.querySelectorAll('[data-until]').forEach(c=>{{if(c.dataset.until<today)c.remove();}});
 document.querySelector('.filters').addEventListener('click',e=>{{const f=e.target.dataset.f;if(!f)return;
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
  document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f));}});
@@ -221,6 +271,8 @@ def main():
              "- [CB Grup Barna](https://cbgrupbarna.com/)", "- [Partners del club](https://cbgrupbarna.com/patrocinadors/)", "",
              "## Descomptes vigents / Descuentos vigentes"]
     lines += [f'- **{o["n"]}** ({o["p"]}): {o["adv"]}, codi `{o["code"]}`, fins al {fmt(o["until"])}. {o["ca"]} Compra: {o["url"]}' for o in OFFERS]
+    lines += ["", "## Agenda de funcions amb descompte"] + [f"- {fmt(x[0])} · {x[1]} ({x[2]}): {x[3]}" + (f", codi `{x[4]}`" if x[4] else "") + f". {x[5]}" for x in AGENDA if x[0] >= TODAY]
+    lines += ["", "## Calendari aproximat de sortejos (Instagram @cbgrupbarna, 2 entrades dobles)"] + [f"- Publicació aprox. {fmt(x[0])} · {x[1]}" + (f" ({x[2]})" if x[2] else "") + f", funció {fmt(x[3])}" for x in SORTEJOS if x[3] >= TODAY]
     lines += ["", "## Contacte", "- voluntaris@cbgrupbarna.info", "- Instagram: https://www.instagram.com/cbgrupbarna/", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines))
     print(f"OK · {len(OFFERS)} descomptes vigents · CA + ES")
